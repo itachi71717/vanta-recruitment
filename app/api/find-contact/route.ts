@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
 import { findContactViaHunter, extractDomain } from "@/lib/jobBoards";
 import { prisma } from "@/lib/prisma";
