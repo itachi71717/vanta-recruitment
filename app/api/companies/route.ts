@@ -8,6 +8,8 @@ export async function GET(req: NextRequest) {
   const country = searchParams.get("country");
   const q = searchParams.get("q");
 
+  const limit = parseInt(searchParams.get("limit") || "500");
+
   const companies = await prisma.company.findMany({
     where: {
       ...(status && { status }),
@@ -17,11 +19,13 @@ export async function GET(req: NextRequest) {
           { name: { contains: q, mode: "insensitive" } },
           { email: { contains: q, mode: "insensitive" } },
           { domain: { contains: q, mode: "insensitive" } },
+          { notes: { contains: q, mode: "insensitive" } },
         ],
       }),
     },
     include: { _count: { select: { jobs: true, outreaches: true } } },
     orderBy: { updatedAt: "desc" },
+    take: limit,
   });
 
   return NextResponse.json(companies);
