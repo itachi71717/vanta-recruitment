@@ -246,7 +246,7 @@ export default function DiscoveryPage() {
             )}
 
             {/* Import progress */}
-            {(autoPhase === "importing" || autoPhase === "enriching" || autoPhase === "done") && importProgress.total > 0 && (
+            {(autoPhase === "importing" || autoPhase === "enriching" || autoPhase === "decision-makers" || autoPhase === "done") && importProgress.total > 0 && (
               <div className="mt-4 space-y-3">
                 <div>
                   <div className="flex items-center justify-between text-sm mb-1">
