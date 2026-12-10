@@ -20,20 +20,21 @@ interface Job {
   tags?: string[];
 }
 
+// Keywords defined in lib/keywords.ts — duplicated here for client-side use
 const ALL_KEYWORDS = [
-  "appointment setter", "appointment setting", "cold caller", "cold calling",
-  "SDR", "BDR", "sales development representative", "inside sales",
-  "outbound sales", "telemarketer", "lead generation", "business development",
-  "sales representative", "account executive", "outbound calling",
-  "phone sales", "remote sales", "solar sales", "real estate cold caller",
-  "insurance sales", "mortgage sales", "SaaS sales", "tech sales",
-  "virtual assistant sales", "customer success",
-  "outbound caller", "sales caller", "appointment scheduler", "b2b sales",
-  "real estate cold calling", "solar appointment setter",
-  "insurance appointment setter", "mortgage caller", "tech sales SDR",
-  "SaaS sales development", "outbound prospecting", "remote sales rep",
-  "account executive remote", "phone closer", "high ticket sales",
-  "commission sales remote", "b2b cold email",
+  "appointment setter","appointment setting","cold caller","cold calling",
+  "SDR","BDR","sales development representative","inside sales",
+  "outbound sales","telemarketer","lead generation","business development",
+  "sales representative","account executive","outbound calling",
+  "phone sales","remote sales","solar sales","real estate cold caller",
+  "insurance sales","mortgage sales","SaaS sales","tech sales",
+  "virtual assistant sales","customer success",
+  "outbound caller","sales caller","appointment scheduler","b2b sales",
+  "real estate cold calling","solar appointment setter",
+  "insurance appointment setter","mortgage caller","tech sales SDR",
+  "SaaS sales development","outbound prospecting","remote sales rep",
+  "account executive remote","phone closer","high ticket sales",
+  "commission sales remote","b2b cold email",
 ];
 
 const SOURCE_COLORS: Record<string, string> = {

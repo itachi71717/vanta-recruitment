@@ -1,30 +1,8 @@
 export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
-import { searchAllBoards, extractDomain, SALES_KEYWORDS } from "@/lib/jobBoards";
+import { searchAllBoards, extractDomain } from "@/lib/jobBoards";
+import { ALL_KEYWORDS } from "@/lib/keywords";
 import { prisma } from "@/lib/prisma";
-
-export const ALL_KEYWORDS = [
-  ...SALES_KEYWORDS,
-  "outbound caller",
-  "sales caller",
-  "appointment scheduler",
-  "b2b sales",
-  "real estate cold calling",
-  "solar appointment setter",
-  "insurance appointment setter",
-  "mortgage caller",
-  "recruitment caller",
-  "tech sales SDR",
-  "SaaS sales development",
-  "outbound prospecting",
-  "remote sales rep",
-  "account executive remote",
-  "virtual sales",
-  "phone closer",
-  "high ticket sales",
-  "commission sales remote",
-  "b2b cold email",
-];
 
 // Process a SINGLE keyword — fast enough for serverless 10s limit
 export async function POST(req: NextRequest) {
