@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { enrichWithClearbit, enrichWithApollo, findPhoneViaGoogleMaps } from "@/lib/enrichment";
 import { findContactViaHunter } from "@/lib/jobBoards";
+import { scrapeContactFromWebsite, guessEmails } from "@/lib/scrapeContact";
 
 async function getKeys() {
   try {
@@ -13,102 +14,109 @@ async function getKeys() {
   }
 }
 
+async function enrichOne(company: { id: string; name: string; domain: string | null; email: string | null; phone: string | null; notes: string | null }, keys: Record<string, string>) {
+  const domain = company.domain || "";
+  const up: Record<string, string | null> = {};
+
+  // Paid APIs first
+  if (keys.apolloApiKey && domain) {
+    const a = await enrichWithApollo(domain, keys.apolloApiKey);
+    if (a?.email && !company.email) up.email = a.email;
+    if (a?.phone && !company.phone) { up.phone = a.phone; up.whatsapp = a.phone; }
+    if (a?.description && !company.notes) up.notes = a.description;
+  }
+  if (keys.hunterApiKey && domain && !up.email && !company.email) {
+    const h = await findContactViaHunter(domain, keys.hunterApiKey);
+    if (h?.email) up.email = h.email;
+  }
+
+  // FREE: scrape website for real contact info
+  if (domain && !up.email && !company.email) {
+    const s = await scrapeContactFromWebsite(domain);
+    if (s.email) up.email = s.email;
+    if (s.phone && !up.phone && !company.phone) { up.phone = s.phone; up.whatsapp = s.phone; }
+  }
+
+  // FREE: guess email patterns when scraping fails
+  if (domain && !up.email && !company.email) {
+    const guessed = guessEmails(domain);
+    const existing = company.notes || "";
+    if (!existing.includes("try:")) {
+      up.notes = (existing ? existing + " | " : "") + `try: ${guessed.slice(0, 3).join(", ")}`;
+    }
+  }
+
+  // Google Maps phone
+  if (keys.googleMapsApiKey && !up.phone && !company.phone) {
+    const ph = await findPhoneViaGoogleMaps(company.name, keys.googleMapsApiKey);
+    if (ph) { up.phone = ph; up.whatsapp = ph; }
+  }
+
+  // Clearbit
+  if (keys.clearbitApiKey && domain) {
+    const cb = await enrichWithClearbit(domain, keys.clearbitApiKey);
+    if (cb?.description && !up.notes && !company.notes) up.notes = cb.description;
+    if (cb?.linkedinUrl) up.linkedinUrl = cb.linkedinUrl;
+    if (cb?.phone && !up.phone) { up.phone = cb.phone; up.whatsapp = cb.phone; }
+  }
+
+  if (Object.keys(up).length > 0) {
+    await prisma.company.update({ where: { id: company.id }, data: up });
+  }
+  return up;
+}
+
+// Single company enrich
 export async function POST(req: NextRequest) {
   const { companyId } = await req.json();
   if (!companyId) return NextResponse.json({ error: "companyId required" }, { status: 400 });
 
   const company = await prisma.company.findUnique({ where: { id: companyId } });
-  if (!company) return NextResponse.json({ error: "Company not found" }, { status: 404 });
+  if (!company) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
   const keys = await getKeys();
-  const domain = company.domain || "";
-  const updates: Record<string, string | null> = {};
-  const results: string[] = [];
-
-  // 1. Apollo enrichment (best - gives contact + company info)
-  if (keys.apolloApiKey && domain) {
-    const apollo = await enrichWithApollo(domain, keys.apolloApiKey);
-    if (apollo) {
-      if (apollo.email && !company.email) { updates.email = apollo.email; results.push(`Email: ${apollo.email}`); }
-      if (apollo.phone && !company.phone) { updates.phone = apollo.phone; updates.whatsapp = apollo.phone; results.push(`Phone: ${apollo.phone}`); }
-      if (apollo.description && !company.notes) { updates.notes = apollo.description; }
-    }
-  }
-
-  // 2. Hunter.io (email finding from domain)
-  if (keys.hunterApiKey && domain && !updates.email && !company.email) {
-    const hunter = await findContactViaHunter(domain, keys.hunterApiKey);
-    if (hunter?.email) { updates.email = hunter.email; results.push(`Email (Hunter): ${hunter.email}`); }
-  }
-
-  // 3. Clearbit (company description, industry, size)
-  if (keys.clearbitApiKey && domain) {
-    const clearbit = await enrichWithClearbit(domain, keys.clearbitApiKey);
-    if (clearbit) {
-      if (clearbit.description && !updates.notes) updates.notes = clearbit.description;
-      if (clearbit.linkedinUrl) updates.linkedinUrl = clearbit.linkedinUrl;
-      if (clearbit.phone && !updates.phone) { updates.phone = clearbit.phone; updates.whatsapp = clearbit.phone; }
-      results.push("Clearbit: description + industry");
-    }
-  }
-
-  // 4. Google Maps (phone number)
-  if (keys.googleMapsApiKey && !updates.phone && !company.phone) {
-    const phone = await findPhoneViaGoogleMaps(company.name, keys.googleMapsApiKey);
-    if (phone) { updates.phone = phone; updates.whatsapp = phone; results.push(`Phone (Maps): ${phone}`); }
-  }
-
-  if (Object.keys(updates).length > 0) {
-    await prisma.company.update({ where: { id: companyId }, data: updates });
-  }
-
-  return NextResponse.json({ enriched: results.length > 0, updates, results });
+  const updates = await enrichOne(company, keys);
+  return NextResponse.json({ enriched: Object.keys(updates).length > 0, updates });
 }
 
-// Enrich all companies (batch)
-export async function GET() {
+// Batch enrich — processes 5 companies in parallel (fast enough for 10s timeout)
+export async function GET(req: NextRequest) {
+  const url = new URL(req.url);
+  const offset = parseInt(url.searchParams.get("offset") || "0");
+  const batchSize = 5;
+
   const companies = await prisma.company.findMany({
     where: {
       OR: [{ email: null }, { phone: null }],
-      domain: { not: null, notIn: ["", null as unknown as string] },
+      domain: { not: null, notIn: [""] },
     },
-    take: 50,
+    take: batchSize,
+    skip: offset,
     orderBy: { createdAt: "desc" },
   });
 
+  if (companies.length === 0) {
+    const total = await prisma.company.count();
+    const withEmail = await prisma.company.count({ where: { email: { not: null } } });
+    return NextResponse.json({ enriched: 0, done: true, total, withEmail });
+  }
+
   const keys = await getKeys();
-  if (!keys.hunterApiKey && !keys.apolloApiKey && !keys.clearbitApiKey) {
-    return NextResponse.json({ error: "No API keys configured. Add them in Settings." }, { status: 400 });
-  }
+  // Process in parallel
+  const results = await Promise.allSettled(
+    companies.map(c => enrichOne(c, keys))
+  );
 
-  const results = [];
-  for (const company of companies) {
-    const domain = company.domain || "";
-    if (!domain) continue;
-    const updates: Record<string, string | null> = {};
+  const enriched = results.filter(r => r.status === "fulfilled" && Object.keys((r as PromiseFulfilledResult<Record<string, string | null>>).value).length > 0).length;
+  const remaining = await prisma.company.count({
+    where: { OR: [{ email: null }, { phone: null }], domain: { not: null, notIn: [""] } },
+  });
 
-    if (keys.apolloApiKey) {
-      const apollo = await enrichWithApollo(domain, keys.apolloApiKey);
-      if (apollo?.email && !company.email) updates.email = apollo.email;
-      if (apollo?.phone && !company.phone) { updates.phone = apollo.phone; updates.whatsapp = apollo.phone; }
-      if (apollo?.description && !company.notes) updates.notes = apollo.description;
-    }
-
-    if (keys.hunterApiKey && !updates.email && !company.email) {
-      const hunter = await findContactViaHunter(domain, keys.hunterApiKey);
-      if (hunter?.email) updates.email = hunter.email;
-    }
-
-    if (keys.googleMapsApiKey && !updates.phone && !company.phone) {
-      const phone = await findPhoneViaGoogleMaps(company.name, keys.googleMapsApiKey);
-      if (phone) { updates.phone = phone; updates.whatsapp = phone; }
-    }
-
-    if (Object.keys(updates).length > 0) {
-      await prisma.company.update({ where: { id: company.id }, data: updates });
-      results.push({ id: company.id, name: company.name, ...updates });
-    }
-  }
-
-  return NextResponse.json({ enriched: results.length, results });
+  return NextResponse.json({
+    enriched,
+    batch: companies.length,
+    nextOffset: offset + batchSize,
+    remaining,
+    done: remaining === 0,
+  });
 }

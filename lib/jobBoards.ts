@@ -18,19 +18,32 @@ export interface RawJob {
   postedAt?: string;
 }
 
-const SALES_KEYWORDS = [
+export const SALES_KEYWORDS = [
   "appointment setter",
   "appointment setting",
   "cold caller",
   "cold calling",
   "SDR",
   "BDR",
-  "sales development",
+  "sales development representative",
   "inside sales",
   "outbound sales",
   "telemarketer",
   "lead generation",
   "business development",
+  "sales representative",
+  "account executive",
+  "outbound calling",
+  "phone sales",
+  "remote sales",
+  "solar sales",
+  "real estate cold caller",
+  "insurance sales",
+  "mortgage sales",
+  "SaaS sales",
+  "tech sales",
+  "virtual assistant sales",
+  "customer success",
 ];
 
 export async function searchJobicy(keyword: string): Promise<RawJob[]> {
@@ -40,13 +53,15 @@ export async function searchJobicy(keyword: string): Promise<RawJob[]> {
       `https://jobicy.com/api/v2/remote-jobs?count=50&tag=${tag}&industry=sales`,
       { timeout: 10000, headers: { "User-Agent": "VantaRecruitment/1.0" } }
     );
-    const jobs: RawJob[] = (data.jobs || []).map((j: Record<string, unknown>) => ({
+    return (data.jobs || []).map((j: Record<string, unknown>) => ({
       id: `jobicy-${j.id}`,
       title: String(j.jobTitle || ""),
       company: String(j.companyName || ""),
       companyDomain: extractDomain(String(j.companyUrl || "")),
       companyUrl: String(j.companyUrl || ""),
-      salary: String(j.annualSalaryMax || j.annualSalaryMin || ""),
+      salary: j.annualSalaryMax
+        ? `$${Number(j.annualSalaryMin || 0).toLocaleString()} – $${Number(j.annualSalaryMax).toLocaleString()}`
+        : String(j.annualSalaryMin || ""),
       salaryMin: Number(j.annualSalaryMin) || undefined,
       salaryMax: Number(j.annualSalaryMax) || undefined,
       currency: String(j.salaryCurrency || "USD"),
@@ -57,7 +72,6 @@ export async function searchJobicy(keyword: string): Promise<RawJob[]> {
       tags: (j.jobType as string[]) || [],
       postedAt: String(j.pubDate || ""),
     }));
-    return jobs;
   } catch {
     return [];
   }
@@ -108,26 +122,28 @@ export async function searchHimalayas(keyword: string): Promise<RawJob[]> {
       `https://himalayas.app/jobs/api?q=${encodeURIComponent(keyword)}&limit=50`,
       { timeout: 10000, headers: { "User-Agent": "VantaRecruitment/1.0" } }
     );
-    const jobs = data.jobs || [];
-    return jobs.map((j: Record<string, unknown>) => {
+    return (data.jobs || []).map((j: Record<string, unknown>) => {
       const comp = (j.company as Record<string, unknown>) || {};
+      const sal = (j.salary as Record<string, unknown>) || {};
       return {
         id: `himalayas-${j.slug}`,
         title: String(j.title || ""),
         company: String(comp.name || ""),
         companyDomain: extractDomain(String(comp.url || "")),
         companyUrl: String(comp.url || ""),
-        salary: j.salary
-          ? `$${Number((j.salary as Record<string, unknown>).min || 0).toLocaleString()} – $${Number((j.salary as Record<string, unknown>).max || 0).toLocaleString()}`
+        salary: sal.min
+          ? `$${Number(sal.min).toLocaleString()} – $${Number(sal.max || sal.min).toLocaleString()}`
           : "",
-        salaryMin: (j.salary as Record<string, unknown>)?.min as number | undefined,
-        salaryMax: (j.salary as Record<string, unknown>)?.max as number | undefined,
+        salaryMin: (sal.min as number) || undefined,
+        salaryMax: (sal.max as number) || undefined,
         currency: "USD",
         country: "US",
         description: String(j.description || "").slice(0, 500),
         applyUrl: `https://himalayas.app/jobs/${j.slug}`,
         source: "Himalayas",
-        tags: Array.isArray(j.categories) ? (j.categories as Record<string, unknown>[]).map((c) => String(c.name || "")) : [],
+        tags: Array.isArray(j.categories)
+          ? (j.categories as Record<string, unknown>[]).map((c) => String(c.name || ""))
+          : [],
         postedAt: String(j.publishedAt || ""),
       };
     });
@@ -150,7 +166,7 @@ export async function searchArbeitnow(keyword: string): Promise<RawJob[]> {
       companyUrl: "",
       salary: "",
       currency: "USD",
-      country: String(j.location || "Remote").includes("US") ? "US" : "International",
+      country: String(j.location || "Remote").includes("UK") ? "UK" : "US",
       description: String(j.description || "").replace(/<[^>]+>/g, "").slice(0, 500),
       applyUrl: String(j.url || ""),
       source: "Arbeitnow",
@@ -162,26 +178,146 @@ export async function searchArbeitnow(keyword: string): Promise<RawJob[]> {
   }
 }
 
+// Free API — no key required
+export async function searchRemotive(keyword: string): Promise<RawJob[]> {
+  try {
+    const { data } = await axios.get(
+      `https://remotive.com/api/remote-jobs?search=${encodeURIComponent(keyword)}&limit=100`,
+      { timeout: 10000, headers: { "User-Agent": "VantaRecruitment/1.0" } }
+    );
+    return (data.jobs || []).map((j: Record<string, unknown>) => ({
+      id: `remotive-${j.id}`,
+      title: String(j.title || ""),
+      company: String(j.company_name || ""),
+      companyDomain: extractDomain(String(j.company_logo || "").replace("/company_logos", "")),
+      companyUrl: String(j.company_logo || ""),
+      salary: String(j.salary || ""),
+      salaryMin: undefined,
+      salaryMax: undefined,
+      currency: "USD",
+      country: "US",
+      description: String(j.description || "").replace(/<[^>]+>/g, "").slice(0, 500),
+      applyUrl: String(j.url || ""),
+      source: "Remotive",
+      tags: Array.isArray(j.tags) ? j.tags : [],
+      postedAt: String(j.publication_date || ""),
+    }));
+  } catch {
+    return [];
+  }
+}
+
+// We Work Remotely RSS (no key required)
+export async function searchWeWorkRemotely(keyword: string): Promise<RawJob[]> {
+  try {
+    const { data } = await axios.get(
+      `https://weworkremotely.com/remote-jobs/search.json?term=${encodeURIComponent(keyword)}`,
+      { timeout: 10000, headers: { "User-Agent": "VantaRecruitment/1.0" } }
+    );
+    const jobs = Array.isArray(data) ? data : (data.jobs || []);
+    return jobs.slice(0, 50).map((j: Record<string, unknown>) => ({
+      id: `wwr-${j.slug || j.id}`,
+      title: String(j.title || ""),
+      company: String(j.company || j.company_name || ""),
+      companyDomain: extractDomain(String(j.company_url || "")),
+      companyUrl: String(j.company_url || ""),
+      salary: String(j.salary || ""),
+      salaryMin: undefined,
+      salaryMax: undefined,
+      currency: "USD",
+      country: "US",
+      description: String(j.description || "").replace(/<[^>]+>/g, "").slice(0, 500),
+      applyUrl: String(j.url || ""),
+      source: "We Work Remotely",
+      tags: [],
+      postedAt: String(j.created_at || ""),
+    }));
+  } catch {
+    return [];
+  }
+}
+
+// JustRemote — free, no key
+export async function searchJustRemote(keyword: string): Promise<RawJob[]> {
+  try {
+    const { data } = await axios.get(
+      `https://justremote.co/api/jobs/?search=${encodeURIComponent(keyword)}&remote=true`,
+      { timeout: 10000, headers: { "User-Agent": "VantaRecruitment/1.0", Accept: "application/json" } }
+    );
+    const jobs = data.results || data.jobs || data || [];
+    if (!Array.isArray(jobs)) return [];
+    return jobs.slice(0, 50).map((j: Record<string, unknown>) => ({
+      id: `justremote-${j.id || j.slug}`,
+      title: String(j.title || j.position || ""),
+      company: String(j.company || j.company_name || ""),
+      companyDomain: extractDomain(String(j.company_url || j.url || "")),
+      companyUrl: String(j.company_url || ""),
+      salary: String(j.salary || ""),
+      currency: "USD",
+      country: "US",
+      description: String(j.description || j.excerpt || "").replace(/<[^>]+>/g, "").slice(0, 500),
+      applyUrl: String(j.apply_url || j.url || ""),
+      source: "JustRemote",
+      tags: [],
+      postedAt: String(j.published_at || j.created_at || ""),
+    }));
+  } catch {
+    return [];
+  }
+}
+
+// Jobspresso — WordPress job board API
+export async function searchJobspresso(keyword: string): Promise<RawJob[]> {
+  try {
+    const { data } = await axios.get(
+      `https://jobspresso.co/wp-json/wp/v2/job_listing?search=${encodeURIComponent(keyword)}&per_page=50&status=publish`,
+      { timeout: 10000, headers: { "User-Agent": "VantaRecruitment/1.0" } }
+    );
+    const jobs = Array.isArray(data) ? data : [];
+    return jobs.map((j: Record<string, unknown>) => {
+      const meta = (j._job_meta || j.meta || {}) as Record<string, unknown>;
+      return {
+        id: `jobspresso-${j.id}`,
+        title: String((j.title as Record<string, unknown>)?.rendered || j.title || ""),
+        company: String(meta._company_name || meta.company || ""),
+        companyDomain: extractDomain(String(meta._company_website || "")),
+        companyUrl: String(meta._company_website || ""),
+        salary: "",
+        currency: "USD",
+        country: "US",
+        description: String((j.excerpt as Record<string, unknown>)?.rendered || "").replace(/<[^>]+>/g, "").slice(0, 500),
+        applyUrl: String(j.link || ""),
+        source: "Jobspresso",
+        tags: [],
+        postedAt: String(j.date || ""),
+      };
+    });
+  } catch {
+    return [];
+  }
+}
+
 export async function searchAllBoards(keyword: string): Promise<RawJob[]> {
-  const [jobicy, remoteOk, himalayas, arbeitnow] = await Promise.allSettled([
+  const results = await Promise.allSettled([
     searchJobicy(keyword),
     searchRemoteOK(keyword),
     searchHimalayas(keyword),
     searchArbeitnow(keyword),
+    searchRemotive(keyword),
+    searchWeWorkRemotely(keyword),
+    searchJustRemote(keyword),
+    searchJobspresso(keyword),
   ]);
 
-  const all: RawJob[] = [
-    ...(jobicy.status === "fulfilled" ? jobicy.value : []),
-    ...(remoteOk.status === "fulfilled" ? remoteOk.value : []),
-    ...(himalayas.status === "fulfilled" ? himalayas.value : []),
-    ...(arbeitnow.status === "fulfilled" ? arbeitnow.value : []),
-  ];
+  const all: RawJob[] = results
+    .filter((r) => r.status === "fulfilled")
+    .flatMap((r) => (r as PromiseFulfilledResult<RawJob[]>).value);
 
   // Deduplicate by company+title
   const seen = new Set<string>();
   return all.filter((j) => {
-    const key = `${j.company.toLowerCase()}|${j.title.toLowerCase()}`;
-    if (seen.has(key)) return false;
+    const key = `${j.company.toLowerCase().trim()}|${j.title.toLowerCase().trim()}`;
+    if (!j.company.trim() || seen.has(key)) return false;
     seen.add(key);
     return true;
   });
@@ -199,7 +335,6 @@ export async function findContactViaHunter(
     );
     const emails = data?.data?.emails || [];
     if (!emails.length) return null;
-    // Prefer decision-makers
     const best =
       emails.find((e: Record<string, unknown>) =>
         ["ceo", "founder", "director", "manager", "head", "vp"].some((t) =>
@@ -219,10 +354,10 @@ export async function findContactViaHunter(
 
 export function extractDomain(url: string): string {
   try {
-    return new URL(url.startsWith("http") ? url : `https://${url}`).hostname.replace("www.", "");
+    if (!url || url.length < 4) return "";
+    const full = url.startsWith("http") ? url : `https://${url}`;
+    return new URL(full).hostname.replace("www.", "");
   } catch {
-    return url;
+    return "";
   }
 }
-
-export { SALES_KEYWORDS };
