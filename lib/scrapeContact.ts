@@ -6,6 +6,12 @@ const PHONE_RE = /(?:\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}|\+44[\s
 const MAILTO_RE = /mailto:([a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,})/g;
 
 const JUNK_EMAIL_DOMAINS = new Set([
+  // Job boards — never use their emails as company contacts
+  "remotive.com","jobicy.com","remoteok.com","himalayas.app","arbeitnow.com",
+  "weworkremotely.com","justremote.co","jobspresso.co","greenhouse.io",
+  "lever.co","workable.com","indeed.com","linkedin.com","glassdoor.com",
+  "monster.com","ziprecruiter.com","dice.com","careerbuilder.com",
+  // Generic junk
   "sentry.io","wixpress.com","intercom.io","hubspot.com","mailchimp.com",
   "sendgrid.net","amazonaws.com","cloudfront.net","googleapis.com","google.com",
   "example.com","yourdomain.com","email.com","yoursite.com","domain.com",
@@ -72,6 +78,45 @@ function extractPhones(html: string): string[] {
   return [...new Set(matches.map(p => p.trim()))].filter(p => p.replace(/\D/g, "").length >= 10).slice(0, 5);
 }
 
+// Words that appear in CSS/JS but not real names
+const CODE_WORDS = new Set([
+  "Error","TypeError","ReferenceError","SyntaxError","Object","Array","Function",
+  "String","Number","Boolean","Symbol","Undefined","Null","Promise","Map","Set",
+  "Return","Const","Const","Class","Extends","Export","Import","Default",
+  "Now","Available","Click","Here","Learn","More","Read","View","Get","Our","Your",
+  "Relative","Overflow","Container","Absolute","Inline","Flex","Grid","Block",
+  "Target","Auto","Static","Fixed","Sticky","Hidden","Visible","Scroll",
+  "Hover","Focus","Active","Disabled","Checked","Empty","First","Last",
+  "Before","After","Not","Only","Nth","Type","Link","Visited","Lang",
+  "Transition","Transform","Animation","Duration","Delay","Timing","Ease",
+  "Linear","Cubic","Bezier","Step","Start","End","Middle",
+  "Shadow","Border","Radius","Outline","Cursor","Pointer","Default",
+  "Background","Foreground","Accent","Primary","Secondary","Tertiary",
+  "Width","Height","Margin","Padding","Position","Display","Float",
+  "Db","Md","Sm","Xs","Lg","Xl","Px","Em","Rem","Vh","Vw",
+  "Sans","Serif","Mono","Bold","Medium","Light","Italic","Normal",
+  "Typeof","Instanceof","Void","Delete","New","This","Super","Yield",
+  "Async","Await","Try","Catch","Finally","Throw","Switch","Case","Break",
+  "Continue","While","For","In","Of","Do","With","Debugger",
+  "Copyright","Privacy","Terms","Cookie","Policy","Rights","Reserved",
+  "Loading","Fetching","Pending","Success","Failed","Complete","Done",
+  "Html","Body","Head","Title","Meta","Link","Script","Style","Div","Span",
+]);
+
+function isLikelyRealName(name: string): boolean {
+  if (!name || name.length < 4 || name.length > 45) return false;
+  const parts = name.trim().split(/\s+/);
+  if (parts.length < 2 || parts.length > 3) return false;
+  for (const p of parts) {
+    // Each part must start with a capital followed by 2+ lowercase letters
+    if (!/^[A-Z][a-z]{1,}$/.test(p)) return false;
+    if (CODE_WORDS.has(p)) return false;
+    // Single-char or 2-char parts that aren't initials
+    if (p.length <= 2) return false;
+  }
+  return true;
+}
+
 // Extract names with their job titles from HTML (for team/about pages)
 function extractDecisionMakers(html: string): Array<{ name: string; title: string }> {
   const people: Array<{ name: string; title: string }> = [];
@@ -82,7 +127,7 @@ function extractDecisionMakers(html: string): Array<{ name: string; title: strin
     let match;
     while ((match = regex.exec(stripped)) !== null) {
       const name = match[1].trim();
-      if (name.split(" ").length >= 2 && name.length < 40) {
+      if (isLikelyRealName(name)) {
         people.push({ name, title });
       }
     }
@@ -90,7 +135,7 @@ function extractDecisionMakers(html: string): Array<{ name: string; title: strin
     const regex2 = new RegExp(`${title.replace(/\s+/g, "[\\s\\-]+")}[^.]{0,80}([A-Z][a-z]+ [A-Z][a-z]+(?:\\s[A-Z][a-z]+)?)`, "gi");
     while ((match = regex2.exec(stripped)) !== null) {
       const name = match[1].trim();
-      if (name.split(" ").length >= 2 && name.length < 40) {
+      if (isLikelyRealName(name)) {
         people.push({ name, title });
       }
     }

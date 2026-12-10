@@ -69,16 +69,59 @@ function extractEmailsFromText(text: string): string[] {
   return [...new Set(emails)];
 }
 
+// JS/code keywords that look like names but aren't
+const CODE_WORDS = new Set([
+  "Error","TypeError","ReferenceError","SyntaxError","RangeError",
+  "Object","Array","Function","String","Number","Boolean","Symbol","BigInt",
+  "Promise","Symbol","Iterator","Generator","Proxy","Reflect","Math","Json",
+  "Window","Document","Element","Event","Node","Text","Comment","Range",
+  "Return","Throw","Catch","Finally","Switch","Default","Export","Import",
+  "Const","Class","Async","Await","Yield","Static","Super","Extend",
+  "Undefined","Null","True","False","This","Void","Typeof","Instanceof",
+  "New","Delete","In","Of","For","While","Do","If","Else","Try","Let","Var",
+  "And","Or","Not","With","Debug","Console","Logger","Module","Require",
+  "Http","Https","Url","Uri","Path","File","Dir","App","Api","Sdk","Lib",
+  "Config","Plugin","Webpack","Babel","React","Angular","Vue","Next","Node",
+  "Current","State","Props","Context","Effect","Render","Mount","Update",
+  // Marketing/website text that matches name pattern
+  "Now","Available","Click","Here","Learn","More","Read","View","Get","Try",
+  "Start","Sign","Log","Join","Find","Contact","Apply","Submit","Share",
+  "Follow","Like","Subscribe","Download","Upload","Search","Browse","Show",
+  "Hide","Open","Close","Save","Edit","Delete","Cancel","Done","Back","Next",
+  "Previous","Home","About","Blog","News","Press","Legal","Terms","Privacy",
+  "Cookie","Policy","Site","Page","Link","Image","Video","Audio","Content",
+  "Free","Pro","Plus","Enterprise","Business","Personal","Team","Plan",
+  "Price","Cost","Get","Buy","Order","Request","Book","Schedule","Demo",
+  "Trial","Login","Signup","Register","Forgot","Reset","Change","Update",
+  "Review","Rating","Comment","Reply","Post","Article","Section","Category",
+  "Tag","Label","Type","Version","Release","Launch","Update","Notice",
+]);
+
+function isLikelyRealName(name: string, companyName: string): boolean {
+  if (!name || name.length < 4 || name.length > 45) return false;
+  const parts = name.trim().split(/\s+/);
+  if (parts.length < 2 || parts.length > 3) return false;
+  // Each word must start with uppercase letter followed by lowercase
+  for (const p of parts) {
+    if (!/^[A-Z][a-z]{1,}$/.test(p)) return false;
+    if (CODE_WORDS.has(p)) return false;
+  }
+  // Shouldn't be part of the company name
+  const companyFirst = companyName.toLowerCase().split(/\s+/)[0];
+  if (name.toLowerCase().includes(companyFirst) && companyFirst.length > 3) return false;
+  return true;
+}
+
 function extractNamesFromText(text: string, companyName: string): Array<{ name: string; context: string }> {
   const names: Array<{ name: string; context: string }> = [];
-  const keywords = ["recruiter","hiring manager","talent","hr","people","head of","director","ceo","founder","vp"];
+  const keywords = ["recruiter","hiring manager","talent acquisition","head of people","hr director","hr manager","ceo","founder","vp people","vp talent","people ops"];
 
   for (const kw of keywords) {
-    const re = new RegExp(`([A-Z][a-z]+ [A-Z][a-z]+(?:\\s[A-Z][a-z]+)?)[^.]{0,60}${kw}|${kw}[^.]{0,60}([A-Z][a-z]+ [A-Z][a-z]+(?:\\s[A-Z][a-z]+)?)`, "gi");
+    const re = new RegExp(`([A-Z][a-z]+ (?:[A-Z][a-z]+ )?[A-Z][a-z]+)[^.]{0,60}${kw}|${kw}[^.]{0,60}([A-Z][a-z]+ (?:[A-Z][a-z]+ )?[A-Z][a-z]+)`, "gi");
     let m;
     while ((m = re.exec(text)) !== null) {
       const name = (m[1] || m[2] || "").trim();
-      if (name.length > 3 && name.length < 50 && !name.toLowerCase().includes(companyName.toLowerCase().split(" ")[0])) {
+      if (isLikelyRealName(name, companyName)) {
         names.push({ name, context: kw });
       }
     }
@@ -141,22 +184,22 @@ export async function findHiringContactViaGoogle(companyName: string, domain: st
   }
 
   for (const { name, context } of names) {
-    // Guess their email from their name + domain
     const firstName = name.split(" ")[0].toLowerCase();
     const lastName = name.split(" ").pop()!.toLowerCase();
-    const guessedEmails = [
-      `${firstName}.${lastName}@${domain}`,
-      `${firstName[0]}${lastName}@${domain}`,
-      `${firstName}@${domain}`,
-    ];
+
+    // Only guess emails if we have a real domain
+    const matchedEmail = emails.find(e => e.includes(firstName));
+    const guessedEmail = domain
+      ? (`${firstName}.${lastName}@${domain}`)
+      : null;
 
     contacts.push({
       name,
       title: context,
-      email: emails.find(e => e.includes(firstName)) || guessedEmails[0],
+      email: matchedEmail || guessedEmail,
       linkedinUrl: liUrls.shift() || null,
       source: "Google Search",
-      confidence: emails.some(e => e.includes(firstName)) ? "high" : "low",
+      confidence: matchedEmail ? "high" : (guessedEmail ? "low" : "low"),
     });
   }
 
@@ -171,12 +214,13 @@ export async function findHiringContactViaGoogle(companyName: string, domain: st
 
     for (let i = 0; i < Math.min(liNames.length, newLiUrls.length); i++) {
       const { name, context } = liNames[i];
+      if (!isLikelyRealName(name, companyName)) continue;
       const firstName = name.split(" ")[0].toLowerCase();
       const lastName = name.split(" ").pop()!.toLowerCase();
       contacts.push({
         name,
         title: context,
-        email: `${firstName}.${lastName}@${domain}`,
+        email: domain ? `${firstName}.${lastName}@${domain}` : null,
         linkedinUrl: newLiUrls[i].url,
         source: "LinkedIn (via Google)",
         confidence: "medium",

@@ -24,12 +24,30 @@ export interface RecruiterContact {
   source: string;
 }
 
-function extractEmail(html: string): string | null {
+const JOB_BOARD_DOMAINS = new Set([
+  "remotive.com","jobicy.com","remoteok.com","himalayas.app","arbeitnow.com",
+  "weworkremotely.com","justremote.co","jobspresso.co","greenhouse.io",
+  "lever.co","workable.com","indeed.com","linkedin.com","glassdoor.com",
+]);
+
+function extractEmail(html: string, companyDomain?: string): string | null {
   const matches = html.match(/\b[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}\b/g) || [];
-  const junk = ["noreply","no-reply","support","help","info@example","test@","user@","email@","your@","name@"];
+  const junk = ["noreply","no-reply","support@remotive","help@","info@example","test@","user@","email@","your@","name@"];
+
+  // Prefer emails at the company's own domain first
+  if (companyDomain) {
+    for (const e of matches) {
+      const low = e.toLowerCase();
+      if (low.endsWith(`@${companyDomain}`) && !junk.some(j => low.includes(j))) return low;
+    }
+  }
+
   for (const e of matches) {
     const low = e.toLowerCase();
-    if (!junk.some(j => low.includes(j))) return low;
+    const domain = low.split("@")[1] || "";
+    if (JOB_BOARD_DOMAINS.has(domain)) continue;
+    if (junk.some(j => low.includes(j))) continue;
+    return low;
   }
   return null;
 }

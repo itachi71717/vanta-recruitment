@@ -57,8 +57,8 @@ export async function searchJobicy(keyword: string): Promise<RawJob[]> {
       id: `jobicy-${j.id}`,
       title: String(j.jobTitle || ""),
       company: String(j.companyName || ""),
-      companyDomain: extractDomain(String(j.companyUrl || "")),
-      companyUrl: String(j.companyUrl || ""),
+      companyDomain: extractDomainFromHtml(String(j.jobDescription || "")),
+      companyUrl: extractDomainFromHtml(String(j.jobDescription || "")) ? `https://${extractDomainFromHtml(String(j.jobDescription || ""))}` : "",
       salary: j.annualSalaryMax
         ? `$${Number(j.annualSalaryMin || 0).toLocaleString()} – $${Number(j.annualSalaryMax).toLocaleString()}`
         : String(j.annualSalaryMin || ""),
@@ -189,8 +189,9 @@ export async function searchRemotive(keyword: string): Promise<RawJob[]> {
       id: `remotive-${j.id}`,
       title: String(j.title || ""),
       company: String(j.company_name || ""),
-      companyDomain: extractDomain(String(j.company_logo || "").replace("/company_logos", "")),
-      companyUrl: String(j.company_logo || ""),
+      // Remotive doesn't expose company website — extract from description HTML
+      companyDomain: extractDomainFromHtml(String(j.description || "")),
+      companyUrl: extractDomainFromHtml(String(j.description || "")) ? `https://${extractDomainFromHtml(String(j.description || ""))}` : "",
       salary: String(j.salary || ""),
       salaryMin: undefined,
       salaryMax: undefined,
@@ -360,4 +361,29 @@ export function extractDomain(url: string): string {
   } catch {
     return "";
   }
+}
+
+export const JOB_BOARD_DOMAINS = new Set([
+  "remotive.com","jobicy.com","remoteok.com","himalayas.app","arbeitnow.com",
+  "arbeitnow.co.uk","weworkremotely.com","justremote.co","jobspresso.co",
+  "greenhouse.io","lever.co","workable.com","indeed.com","linkedin.com",
+  "glassdoor.com","monster.com","google.com","support.google.com",
+  "apps.apple.com","play.google.com","paypal.me","paypal.com",
+  "facebook.com","twitter.com","instagram.com","youtube.com","t.me",
+  "chatgpt.com","openai.com",
+]);
+
+// Extracts the company's own domain from job listing HTML/description
+export function extractDomainFromHtml(html: string): string {
+  const urls = html.match(/https?:\/\/(?:www\.)?([a-zA-Z0-9\-]+\.[a-zA-Z]{2,}(?:\.[a-zA-Z]{2,})?)[^"'\s<>]*/g) || [];
+  for (const url of urls) {
+    try {
+      const parsed = new URL(url);
+      const host = parsed.hostname.replace(/^www\./, "");
+      if (!JOB_BOARD_DOMAINS.has(host) && host.includes(".") && !host.includes("tracking")) {
+        return host;
+      }
+    } catch {}
+  }
+  return "";
 }
