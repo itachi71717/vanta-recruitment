@@ -1,0 +1,111 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL")
+}
+
+model Company {
+  id          String   @id @default(cuid())
+  name        String
+  domain      String?
+  website     String?
+  country     String   @default("US")
+  email       String?
+  phone       String?
+  whatsapp    String?
+  linkedinUrl String?
+  status      String   @default("new")
+  source      String?
+  sourceUrl   String?
+  notes       String?
+  tags        String[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  jobs       Job[]
+  outreaches Outreach[]
+}
+
+model Job {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  salary      String?
+  salaryMin   Int?
+  salaryMax   Int?
+  currency    String   @default("USD")
+  country     String   @default("US")
+  remote      Boolean  @default(true)
+  source      String
+  sourceUrl   String?
+  externalId  String?
+  status      String   @default("active")
+  companyId   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  company      Company?      @relation(fields: [companyId], references: [id])
+  applications Application[]
+}
+
+model Candidate {
+  id         String   @id @default(cuid())
+  name       String
+  email      String?
+  phone      String?
+  whatsapp   String?
+  cvUrl      String?
+  videoUrl   String?
+  skills     String[]
+  languages  String[]
+  experience String?
+  rating     Int      @default(3)
+  status     String   @default("available")
+  notes      String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  applications Application[]
+}
+
+model Application {
+  id           String    @id @default(cuid())
+  candidateId  String
+  jobId        String
+  status       String    @default("submitted")
+  submittedAt  DateTime  @default(now())
+  placedAt     DateTime?
+  fee          Float?
+  candidatePay Float?
+  notes        String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  candidate Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  job       Job       @relation(fields: [jobId], references: [id], onDelete: Cascade)
+}
+
+model Outreach {
+  id          String    @id @default(cuid())
+  companyId   String
+  type        String    @default("email")
+  subject     String?
+  message     String
+  status      String    @default("draft")
+  sentAt      DateTime?
+  repliedAt   DateTime?
+  followUpAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+}
+
+model Settings {
+  id    String @id @default("singleton")
+  data  Json
+}
