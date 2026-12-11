@@ -83,9 +83,11 @@ async function findEmailsForDomain(domain: string): Promise<string | null> {
 
   if (!allEmails.length) return null;
 
-  // Pick the best email (highest score)
+  // Only return hiring-specific emails (score 100), never generic ones
   allEmails.sort((a, b) => scoreEmail(b) - scoreEmail(a));
-  return allEmails[0];
+  const best = allEmails[0];
+  if (scoreEmail(best) < 100) return null;
+  return best;
 }
 
 async function main() {

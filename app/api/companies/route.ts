@@ -9,11 +9,20 @@ export async function GET(req: NextRequest) {
   const q = searchParams.get("q");
 
   const limit = parseInt(searchParams.get("limit") || "500");
+  const withContact = searchParams.get("withContact");
 
   const companies = await prisma.company.findMany({
     where: {
       ...(status && { status }),
       ...(country && { country }),
+      // By default only show companies with contact info (email or phone)
+      ...(withContact !== "false" && {
+        OR: [
+          { email: { not: null } },
+          { phone: { not: null } },
+          { whatsapp: { not: null } },
+        ],
+      }),
       ...(q && {
         OR: [
           { name: { contains: q, mode: "insensitive" } },
