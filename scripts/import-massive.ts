@@ -474,6 +474,44 @@ async function fetchIndeedRSS(): Promise<CompanyEntry[]> {
   return results;
 }
 
+// ─── SOURCE 11: The Muse (free, no key) ─────────────────────────────────────
+async function fetchTheMuse(): Promise<CompanyEntry[]> {
+  const results: CompanyEntry[] = [];
+  const categories = ["Sales", "Account Management", "Business Development"];
+  for (const cat of categories) {
+    for (let page = 0; page <= 5; page++) {
+      try {
+        const url = "https://www.themuse.com/api/public/jobs?category=" + encodeURIComponent(cat) + "&level=Entry+Level&level=Mid+Level&location=Flexible+%2F+Remote&page=" + page + "&descending=true";
+        const r = await fetch(url, {
+          headers: { "User-Agent": "Mozilla/5.0" },
+          signal: AbortSignal.timeout(12000),
+        });
+        if (!r.ok) break;
+        const data = await r.json() as any;
+        const jobs = data.results || [];
+        if (!jobs.length) break;
+        for (const job of jobs) {
+          const company = job.company?.name;
+          const title = job.name || "Sales Role";
+          if (!company) continue;
+          results.push({
+            name: company,
+            domain: null,
+            jobTitle: title,
+            applyUrl: job.refs?.landing_page || null,
+            location: "US",
+            source: "TheMuse",
+            description: "",
+          });
+        }
+        await new Promise(r => setTimeout(r, 300));
+      } catch { break; }
+    }
+  }
+  console.log("  The Muse: " + results.length + " listings");
+  return results;
+}
+
 // ─── MAIN ─────────────────────────────────────────────────────────────────
 async function main() {
   console.log("\n" + "=".repeat(60));
@@ -487,7 +525,7 @@ async function main() {
 
   console.log("Fetching from all sources...\n");
 
-  const [wwr, rok, jobicy, remotive, arbeitnow, himalayas, indeed] = await Promise.all([
+  const [wwr, rok, jobicy, remotive, arbeitnow, himalayas, indeed, muse] = await Promise.all([
     fetchWeWorkRemotely(),
     fetchRemoteOK(),
     fetchJobicy(),
@@ -495,6 +533,7 @@ async function main() {
     fetchArbeitnow(),
     fetchHimalayas(),
     fetchIndeedRSS(),
+    fetchTheMuse(),
   ]);
 
   let adzuna: CompanyEntry[] = [];
@@ -519,7 +558,7 @@ async function main() {
     console.log("  ⚠ Jooble: no API key — skipping (register at jooble.org/api-index)");
   }
 
-  const all = [...wwr, ...rok, ...jobicy, ...remotive, ...arbeitnow, ...himalayas, ...indeed, ...adzuna, ...reed, ...jooble];
+  const all = [...wwr, ...rok, ...jobicy, ...remotive, ...arbeitnow, ...himalayas, ...indeed, ...muse, ...adzuna, ...reed, ...jooble];
   console.log(`\nTotal raw listings: ${all.length}`);
 
   // Deduplicate by company name (normalized)
