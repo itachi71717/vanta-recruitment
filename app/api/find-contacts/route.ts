@@ -2,15 +2,15 @@ export const dynamic = "force-dynamic";
 // Finds REAL hiring decision makers at each company:
 // 1. Scrapes the actual job posting page (ATS platforms) for recruiter info
 // 2. Searches Google for HR/talent contacts at the company
-// 3. Scrapes company website team/about pages
-// 4. Verifies guessed email addresses via SMTP
-// 5. Uses Hunter.io / Apollo.io if API keys provided
+// 3. Scrapes company website team/about pages (hiring inboxes only)
+// 4. Uses Hunter.io / Apollo.io if API keys provided
+// Never guesses or constructs an address: only contacts actually found are saved.
 
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { scrapeJobPageForContact, hunterDomainSearch, apolloPeopleSearch } from "@/lib/atsScaper";
-import { findHiringContactViaGoogle, findEmailFormat } from "@/lib/googleContactFinder";
-import { scrapeContactFromWebsite, guessEmails, nameToEmailPrefixes } from "@/lib/scrapeContact";
+import { findHiringContactViaGoogle } from "@/lib/googleContactFinder";
+import { scrapeContactFromWebsite } from "@/lib/scrapeContact";
 
 async function getKeys() {
   try {
@@ -93,7 +93,7 @@ async function findContactsForCompany(company: {
     if (scraped.decisionMakers.length > 0) {
       const dm = scraped.decisionMakers[0];
       if (!foundName) { foundName = dm.name; foundTitle = dm.title; }
-      noteParts.push(`Website DMs: ${scraped.decisionMakers.slice(0, 3).map(d => `${d.name} [${d.title}] → ${d.guessedEmails[0]}`).join("; ")}`);
+      noteParts.push(`Website DMs: ${scraped.decisionMakers.slice(0, 3).map(d => `${d.name} [${d.title}]`).join("; ")}`);
     }
   }
 
@@ -110,41 +110,9 @@ async function findContactsForCompany(company: {
     }
   }
 
-  // === STRATEGY 6: Email pattern + name-based guessing ===
-  if (domain && !foundEmail) {
-    // Find the email format for this domain
-    const format = await findEmailFormat(domain);
-
-    if (foundName && format) {
-      const firstName = foundName.split(" ")[0].toLowerCase();
-      const lastName = foundName.split(" ").pop()!.toLowerCase();
-      if (format.includes("lastname")) {
-        foundEmail = `${firstName}.${lastName}@${domain}`;
-      } else {
-        foundEmail = `${firstName}@${domain}`;
-      }
-      noteParts.push(`Guessed (${format} format): ${foundEmail}`);
-    }
-
-    // Fall back to role-based guesses
-    if (!foundEmail) {
-      const guessed = guessEmails(domain);
-      noteParts.push(`Try these: ${guessed.slice(0, 5).join(", ")}`);
-      // Use the most likely one as primary
-      foundEmail = `hiring@${domain}`;
-    }
-
-    // Name-based guesses if we have a name
-    if (foundName && !foundEmail) {
-      const nameGuesses = nameToEmailPrefixes(foundName).slice(0, 3).map(p => `${p}@${domain}`);
-      noteParts.push(`Name guesses: ${nameGuesses.join(", ")}`);
-      foundEmail = nameGuesses[0];
-    }
-  }
-
-  // Build updates
+  // Build updates (WhatsApp is only ever set from an explicit WhatsApp listing, never copied from a phone)
   if (foundEmail && foundEmail !== company.email) updates.email = foundEmail;
-  if (foundPhone && foundPhone !== company.phone) { updates.phone = foundPhone; updates.whatsapp = foundPhone; }
+  if (foundPhone && foundPhone !== company.phone) updates.phone = foundPhone;
 
   // Build contact name field if we found one
   if (foundName) {

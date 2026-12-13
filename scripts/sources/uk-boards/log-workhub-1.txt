@@ -1,0 +1,132 @@
+  + Bravobravosports ltd [UK] | bravobravosports@gmail.com   | Remote telesales specialist
+[telesales] p1/1 cards=12 target=12 fresh=12 withContact=1
+[telemarketing] p1/1 cards=1 target=1 fresh=1 withContact=0
+  + Bupa [UK] | careers@bupa.com   | Call Centre - Customer Service Advisor
+[cold calling] p1/3 cards=30 target=5 fresh=5 withContact=1
+[cold calling] p2/3 cards=30 target=2 fresh=2 withContact=1
+[cold calling] p3/3 cards=27 target=4 fresh=4 withContact=0
+  + Home Energy Saving Solutions [UK] | homeenergyss@gmail.com WA +447346162970  | Door-to-Door Canvasser / Appointment Setter (Windows & Doors
+  + Bamford Contract Services Ltd [UK] | jobs@bamfordcs.co.uk   | CNC Setter / Operator
+[appointment setter] p1/4 cards=30 target=27 fresh=27 withContact=5
+  + Masstemps Ltd [UK] |   tel +441562742222 | Brake Press/Laser Setter Operator
+[appointment setter] p2/4 cards=30 target=23 fresh=23 withContact=1
+[appointment setter] p3/4 cards=30 target=12 fresh=12 withContact=0
+[appointment setter] p4/4 cards=2 target=1 fresh=1 withContact=0
+[appointment maker] p1/2 cards=30 target=5 fresh=0 withContact=0
+[appointment maker] p2/2 cards=13 target=0 fresh=0 withContact=0
+[inside sales] p1/48 cards=30 target=30 fresh=30 withContact=0
+[inside sales] p2/48 cards=30 target=30 fresh=30 withContact=0
+[inside sales] p3/48 cards=30 target=29 fresh=29 withContact=0
+  + The Opportunity Provider Ltd (TOP) [UK] | careers@top.training.this   | Sales Consultant
+[inside sales] p4/48 cards=30 target=30 fresh=30 withContact=1
+[inside sales] p5/48 cards=30 target=30 fresh=30 withContact=0
+[inside sales] p6/48 cards=30 target=30 fresh=30 withContact=0
+[inside sales] p7/48 cards=30 target=30 fresh=30 withContact=0
+  + Home Group Limited [UK] | recruitment@homegroup.org.uk   | Sales Executive
+[inside sales] p8/48 cards=30 target=30 fresh=30 withContact=1
+[inside sales] p9/48 cards=30 target=29 fresh=29 withContact=0
+  + Croudace Group [UK] | recruitment@croudace.co.uk   | Sales Consultant
+[inside sales] p10/48 cards=30 target=30 fresh=30 withContact=2
+[inside sales] p11/48 cards=30 target=30 fresh=30 withContact=0
+[inside sales] p12/48 cards=30 target=30 fresh=30 withContact=0
+[inside sales] p13/48 cards=30 target=30 fresh=30 withContact=0
+[inside sales] p14/48 cards=30 target=29 fresh=29 withContact=0
+[inside sales] p15/48 cards=30 target=29 fresh=29 withContact=0
+[inside sales] p16/48 cards=30 target=25 fresh=25 withContact=0
+  + Savers Health and Beauty [UK] | savers.jobs@uk.aswatson.com   | Sales Assistant
+[inside sales] p17/48 cards=30 target=30 fresh=30 withContact=1
+  + CPM United Kingdom Limited [UK] | recruitment@omni-service.org   | Sales Executive
+  + Laser Me Out Group Ltd [UK] | shayaan@lasermeout.com   | Sales Receptionist
+[inside sales] p18/48 cards=30 target=30 fresh=30 withContact=3
+[inside sales] p19/48 cards=30 target=30 fresh=30 withContact=0
+[inside sales] p20/48 cards=30 target=30 fresh=29 withContact=0
+[inside sales] p21/48 cards=30 target=30 fresh=29 withContact=5
+[inside sales] p22/48 cards=30 target=25 fresh=25 withContact=1
+[inside sales] p23/48 cards=30 target=14 fresh=14 withContact=0
+  + Kew Green Hotels [UK] | recruitment@kewgreenhotels.com   | Sales Office Manager
+[inside sales] p24/48 cards=30 target=17 fresh=17 withContact=1
+[inside sales] p25/48 cards=30 target=15 fresh=15 withContact=0
+  + RBH Hospitality Management Ltd [UK] | careers@rbhmanagement.com   | Sales Co-ordinator
+[inside sales] p26/48 cards=30 target=15 fresh=15 withContact=1
+[inside sales] p27/48 cards=30 target=12 fresh=12 withContact=0
+[inside sales] p28/48 cards=30 target=12 fresh=12 withContact=0
+[inside sales] p29/48 cards=30 target=22 fresh=22 withContact=0
+  + Haven Holidays [UK] | resourcingteam@bourne-leisure.co.uk   | Sales Support Administrator
+[inside sales] p30/48 cards=30 target=22 fresh=22 withContact=2
+[inside sales] p31/48 cards=30 target=26 fresh=26 withContact=0
+[inside sales] p32/48 cards=30 target=7 fresh=6 withContact=0
+  + ALTERNERGY LIMITED [UK] | hr@alternergy.co.uk   | Graduate Sales Executive
+[inside sales] p33/48 cards=30 target=17 fresh=17 withContact=1
+[inside sales] p34/48 cards=30 target=27 fresh=27 withContact=0
+[inside sales] p35/48 cards=30 target=19 fresh=19 withContact=0
+[inside sales] p36/48 cards=30 target=25 fresh=25 withContact=0
+[inside sales] p37/48 cards=30 target=15 fresh=15 withContact=0
+  + TENDER SLEEP BEDS LTD [UK] | jobs@tendersleepbeds.co.uk   | SALES AND OFFICE ADMINISTRATION ASSISTANT
+[inside sales] p38/48 cards=30 target=15 fresh=15 withContact=2
+[inside sales] p39/48 cards=30 target=25 fresh=25 withContact=0
+  - agency skip: SHROPSHIRE CARPETS LTD | Flooring Sales Advisor & Estimator
+  + Moat Homes Ltd [UK] | peopleservices@moat.co.uk   | Programme & Post Sales Assistant
+[inside sales] p40/48 cards=30 target=21 fresh=21 withContact=4
+[inside sales] p41/48 cards=30 target=20 fresh=20 withContact=0
+  - agency skip: CPM United Kingdom Limited | Sales Executive Fixed Term
+[inside sales] p42/48 cards=30 target=27 fresh=27 withContact=2
+  + Sai Avenue Limited [UK] | parbatisharma@live.com   | Sales Manager-visa sponsorship available
+[inside sales] p43/48 cards=30 target=25 fresh=25 withContact=1
+  + Integrated Care 24 [UK] | careers@cleosystems.com   | Sales Development & Hubspot Executive
+  + Cranfield University [UK] | peoplerecruitment@cranfield.ac.uk   | Sales Conversion Executive (B2C and B2B)
+[inside sales] p44/48 cards=30 target=19 fresh=19 withContact=2
+[inside sales] p45/48 cards=30 target=21 fresh=21 withContact=0
+[inside sales] p46/48 cards=30 target=19 fresh=19 withContact=0
+[inside sales] p47/48 cards=30 target=30 fresh=30 withContact=0
+[inside sales] p48/48 cards=27 target=25 fresh=25 withContact=0
+[outbound sales] p1/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p2/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p3/48 cards=30 target=29 fresh=0 withContact=0
+[outbound sales] p4/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p5/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p6/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p7/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p8/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p9/48 cards=30 target=29 fresh=0 withContact=0
+[outbound sales] p10/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p11/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p12/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p13/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p14/48 cards=30 target=29 fresh=0 withContact=0
+[outbound sales] p15/48 cards=30 target=29 fresh=0 withContact=0
+[outbound sales] p16/48 cards=30 target=26 fresh=0 withContact=0
+[outbound sales] p17/48 cards=30 target=29 fresh=0 withContact=0
+[outbound sales] p18/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p19/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p20/48 cards=30 target=30 fresh=1 withContact=0
+[outbound sales] p21/48 cards=30 target=30 fresh=1 withContact=0
+[outbound sales] p22/48 cards=30 target=26 fresh=0 withContact=0
+[outbound sales] p23/48 cards=30 target=14 fresh=0 withContact=0
+[outbound sales] p24/48 cards=30 target=16 fresh=0 withContact=0
+[outbound sales] p25/48 cards=30 target=17 fresh=0 withContact=0
+[outbound sales] p26/48 cards=30 target=13 fresh=0 withContact=0
+[outbound sales] p27/48 cards=30 target=15 fresh=0 withContact=0
+[outbound sales] p28/48 cards=30 target=9 fresh=0 withContact=0
+[outbound sales] p29/48 cards=30 target=23 fresh=0 withContact=0
+[outbound sales] p30/48 cards=30 target=23 fresh=0 withContact=0
+[outbound sales] p31/48 cards=30 target=24 fresh=0 withContact=0
+[outbound sales] p32/48 cards=30 target=11 fresh=1 withContact=0
+[outbound sales] p33/48 cards=30 target=13 fresh=0 withContact=0
+[outbound sales] p34/48 cards=30 target=27 fresh=0 withContact=0
+node:fs:2414
+    return binding.writeFileUtf8(
+                   ^
+
+Error: UNKNOWN: unknown error, open 'C:\Users\Admin\claude\vanta-recruitment\scripts\sources\uk-boards\state.json'
+    at Object.writeFileSync (node:fs:2414:20)
+    at Object.save (C:\Users\Admin\claude\vanta-recruitment\scripts\lib\leads.ts:595:10)
+    at phaseA (C:\Users\Admin\claude\vanta-recruitment\scripts\sources\uk-boards\workhub.ts:128:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async <anonymous> (C:\Users\Admin\claude\vanta-recruitment\scripts\sources\uk-boards\workhub.ts:154:22) {
+  errno: -4094,
+  code: 'UNKNOWN',
+  syscall: 'open',
+  path: 'C:\\Users\\Admin\\claude\\vanta-recruitment\\scripts\\sources\\uk-boards\\state.json'
+}
+
+Node.js v24.15.0

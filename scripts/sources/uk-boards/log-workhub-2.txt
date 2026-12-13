@@ -1,0 +1,342 @@
+[inside sales] p41/48 cards=30 target=19 fresh=19 withContact=0
+[inside sales] p42/48 cards=30 target=27 fresh=27 withContact=2
+[inside sales] p43/48 cards=30 target=25 fresh=25 withContact=1
+[inside sales] p44/48 cards=30 target=19 fresh=19 withContact=2
+[inside sales] p45/48 cards=30 target=21 fresh=21 withContact=0
+[inside sales] p46/48 cards=30 target=18 fresh=18 withContact=0
+[inside sales] p47/48 cards=30 target=30 fresh=30 withContact=0
+[inside sales] p48/48 cards=27 target=25 fresh=25 withContact=0
+[outbound sales] p1/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p2/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p3/48 cards=30 target=29 fresh=0 withContact=0
+[outbound sales] p4/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p5/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p6/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p7/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p8/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p9/48 cards=30 target=29 fresh=0 withContact=0
+[outbound sales] p10/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p11/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p12/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p13/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p14/48 cards=30 target=29 fresh=0 withContact=0
+[outbound sales] p15/48 cards=30 target=29 fresh=0 withContact=0
+[outbound sales] p16/48 cards=30 target=26 fresh=0 withContact=0
+[outbound sales] p17/48 cards=30 target=29 fresh=0 withContact=0
+[outbound sales] p18/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p19/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p20/48 cards=30 target=30 fresh=1 withContact=0
+[outbound sales] p21/48 cards=30 target=30 fresh=1 withContact=0
+[outbound sales] p22/48 cards=30 target=26 fresh=0 withContact=0
+[outbound sales] p23/48 cards=30 target=14 fresh=0 withContact=0
+[outbound sales] p24/48 cards=30 target=17 fresh=1 withContact=0
+[outbound sales] p25/48 cards=30 target=17 fresh=0 withContact=0
+[outbound sales] p26/48 cards=30 target=13 fresh=0 withContact=0
+[outbound sales] p27/48 cards=30 target=16 fresh=1 withContact=0
+[outbound sales] p28/48 cards=30 target=11 fresh=2 withContact=0
+[outbound sales] p29/48 cards=30 target=23 fresh=0 withContact=0
+[outbound sales] p30/48 cards=30 target=23 fresh=0 withContact=0
+[outbound sales] p31/48 cards=30 target=24 fresh=0 withContact=0
+[outbound sales] p32/48 cards=30 target=11 fresh=1 withContact=0
+[outbound sales] p33/48 cards=30 target=13 fresh=0 withContact=0
+[outbound sales] p34/48 cards=30 target=27 fresh=0 withContact=0
+[outbound sales] p35/48 cards=30 target=18 fresh=0 withContact=0
+[outbound sales] p36/48 cards=30 target=23 fresh=0 withContact=0
+[outbound sales] p37/48 cards=30 target=13 fresh=0 withContact=0
+[outbound sales] p38/48 cards=30 target=16 fresh=1 withContact=0
+[outbound sales] p39/48 cards=30 target=24 fresh=0 withContact=0
+[outbound sales] p40/48 cards=30 target=22 fresh=1 withContact=0
+[outbound sales] p41/48 cards=30 target=19 fresh=0 withContact=0
+[outbound sales] p42/48 cards=30 target=27 fresh=0 withContact=0
+[outbound sales] p43/48 cards=30 target=25 fresh=0 withContact=0
+[outbound sales] p44/48 cards=30 target=19 fresh=0 withContact=0
+[outbound sales] p45/48 cards=30 target=21 fresh=0 withContact=0
+[outbound sales] p46/48 cards=30 target=18 fresh=0 withContact=0
+[outbound sales] p47/48 cards=30 target=30 fresh=0 withContact=0
+[outbound sales] p48/48 cards=27 target=25 fresh=0 withContact=0
+[sales development representative] p1/66 cards=30 target=15 fresh=0 withContact=0
+  + Havant Borough Council [UK] | sharon.jessup@havant.gov.uk   | Customer Service Representative
+[sales development representative] p2/66 cards=30 target=14 fresh=8 withContact=1
+[sales development representative] p3/66 cards=30 target=9 fresh=9 withContact=0
+[sales development representative] p4/66 cards=30 target=14 fresh=14 withContact=0
+  + TULINA HEALTH AND AESTHETICS LTD [UK] | enquiries@tulinahealth.co.uk   | Business Development Manager
+  + Capita plc [UK] | cpscareers@capita.com  tel +447784237318 | Business Development Manager
+[sales development representative] p5/66 cards=30 target=17 fresh=17 withContact=2
+[sales development representative] p6/66 cards=30 target=7 fresh=7 withContact=0
+[sales development representative] p7/66 cards=30 target=8 fresh=8 withContact=0
+[sales development representative] p8/66 cards=30 target=16 fresh=9 withContact=1
+[sales development representative] p9/66 cards=30 target=30 fresh=0 withContact=0
+[sales development representative] p10/66 cards=30 target=30 fresh=0 withContact=0
+[sales development representative] p11/66 cards=30 target=29 fresh=0 withContact=0
+[sales development representative] p12/66 cards=30 target=30 fresh=0 withContact=0
+[sales development representative] p13/66 cards=30 target=30 fresh=0 withContact=0
+[sales development representative] p14/66 cards=30 target=30 fresh=0 withContact=0
+[sales development representative] p15/66 cards=30 target=30 fresh=0 withContact=0
+[sales development representative] p16/66 cards=30 target=30 fresh=0 withContact=0
+[sales development representative] p17/66 cards=30 target=29 fresh=0 withContact=0
+[sales development representative] p18/66 cards=30 target=30 fresh=0 withContact=0
+[sales development representative] p19/66 cards=30 target=30 fresh=0 withContact=0
+[sales development representative] p20/66 cards=30 target=30 fresh=0 withContact=0
+[sales development representative] p21/66 cards=30 target=30 fresh=0 withContact=0
+[sales development representative] p22/66 cards=30 target=28 fresh=0 withContact=0
+[sales development representative] p23/66 cards=30 target=28 fresh=0 withContact=0
+[sales development representative] p24/66 cards=30 target=27 fresh=0 withContact=0
+[sales development representative] p25/66 cards=30 target=30 fresh=0 withContact=0
+[sales development representative] p26/66 cards=30 target=30 fresh=0 withContact=0
+[sales development representative] p27/66 cards=30 target=30 fresh=0 withContact=0
+[sales development representative] p28/66 cards=30 target=30 fresh=0 withContact=0
+[sales development representative] p29/66 cards=30 target=29 fresh=0 withContact=0
+[sales development representative] p30/66 cards=30 target=12 fresh=3 withContact=0
+[sales development representative] p31/66 cards=30 target=4 fresh=4 withContact=0
+[sales development representative] p32/66 cards=30 target=7 fresh=7 withContact=0
+[sales development representative] p33/66 cards=30 target=9 fresh=9 withContact=0
+[sales development representative] p34/66 cards=30 target=16 fresh=3 withContact=0
+[sales development representative] p35/66 cards=30 target=10 fresh=0 withContact=0
+[sales development representative] p36/66 cards=30 target=19 fresh=0 withContact=0
+[sales development representative] p37/66 cards=30 target=11 fresh=0 withContact=0
+[sales development representative] p38/66 cards=30 target=22 fresh=0 withContact=0
+[sales development representative] p39/66 cards=30 target=6 fresh=0 withContact=0
+[sales development representative] p40/66 cards=30 target=23 fresh=0 withContact=0
+[sales development representative] p41/66 cards=30 target=22 fresh=0 withContact=0
+[sales development representative] p42/66 cards=30 target=22 fresh=0 withContact=0
+[sales development representative] p43/66 cards=30 target=22 fresh=0 withContact=0
+[sales development representative] p44/66 cards=30 target=7 fresh=0 withContact=0
+[sales development representative] p45/66 cards=30 target=24 fresh=0 withContact=0
+[sales development representative] p46/66 cards=30 target=25 fresh=0 withContact=0
+[sales development representative] p47/66 cards=30 target=7 fresh=5 withContact=0
+[sales development representative] p48/66 cards=30 target=2 fresh=2 withContact=0
+[sales development representative] p49/66 cards=30 target=17 fresh=0 withContact=0
+[sales development representative] p50/66 cards=30 target=13 fresh=0 withContact=0
+[sales development representative] p51/66 cards=30 target=22 fresh=0 withContact=0
+[sales development representative] p52/66 cards=30 target=18 fresh=0 withContact=0
+[sales development representative] p53/66 cards=30 target=22 fresh=0 withContact=0
+[sales development representative] p54/66 cards=30 target=20 fresh=0 withContact=0
+[sales development representative] p55/66 cards=30 target=14 fresh=2 withContact=0
+[sales development representative] p56/66 cards=30 target=11 fresh=5 withContact=1
+[sales development representative] p57/66 cards=30 target=26 fresh=0 withContact=0
+[sales development representative] p58/66 cards=30 target=22 fresh=0 withContact=0
+[sales development representative] p59/66 cards=30 target=15 fresh=0 withContact=0
+[sales development representative] p60/66 cards=30 target=6 fresh=1 withContact=0
+[sales development representative] p61/66 cards=30 target=13 fresh=2 withContact=0
+[sales development representative] p62/66 cards=30 target=0 fresh=0 withContact=0
+[sales development representative] p63/66 cards=30 target=8 fresh=1 withContact=0
+[sales development representative] p64/66 cards=30 target=23 fresh=0 withContact=0
+[sales development representative] p65/66 cards=30 target=23 fresh=0 withContact=0
+[sales development representative] p66/66 cards=15 target=11 fresh=0 withContact=0
+[business development executive] p1/53 cards=30 target=30 fresh=0 withContact=0
+[business development executive] p2/53 cards=30 target=29 fresh=0 withContact=0
+[business development executive] p3/53 cards=30 target=27 fresh=1 withContact=0
+[business development executive] p4/53 cards=30 target=20 fresh=0 withContact=0
+[business development executive] p5/53 cards=30 target=19 fresh=1 withContact=0
+[business development executive] p6/53 cards=30 target=20 fresh=2 withContact=0
+[business development executive] p7/53 cards=30 target=23 fresh=4 withContact=0
+[business development executive] p8/53 cards=30 target=16 fresh=1 withContact=0
+[business development executive] p9/53 cards=30 target=16 fresh=1 withContact=0
+[business development executive] p10/53 cards=30 target=8 fresh=0 withContact=0
+[business development executive] p11/53 cards=30 target=1 fresh=0 withContact=0
+[business development executive] p12/53 cards=30 target=1 fresh=0 withContact=0
+[business development executive] p13/53 cards=30 target=5 fresh=0 withContact=0
+[business development executive] p14/53 cards=30 target=7 fresh=1 withContact=0
+[business development executive] p15/53 cards=30 target=4 fresh=1 withContact=0
+[business development executive] p16/53 cards=30 target=5 fresh=1 withContact=0
+[business development executive] p17/53 cards=30 target=3 fresh=0 withContact=0
+[business development executive] p18/53 cards=30 target=13 fresh=1 withContact=0
+[business development executive] p19/53 cards=30 target=3 fresh=0 withContact=0
+[business development executive] p20/53 cards=30 target=0 fresh=0 withContact=0
+[business development executive] p21/53 cards=30 target=0 fresh=0 withContact=0
+[business development executive] p22/53 cards=30 target=1 fresh=0 withContact=0
+[business development executive] p23/53 cards=30 target=0 fresh=0 withContact=0
+[business development executive] p24/53 cards=30 target=1 fresh=0 withContact=0
+[business development executive] p25/53 cards=30 target=1 fresh=0 withContact=0
+[business development executive] p26/53 cards=30 target=0 fresh=0 withContact=0
+[business development executive] p27/53 cards=30 target=0 fresh=0 withContact=0
+[business development executive] p28/53 cards=30 target=9 fresh=2 withContact=0
+[business development executive] p29/53 cards=30 target=7 fresh=2 withContact=0
+[business development executive] p30/53 cards=30 target=14 fresh=3 withContact=0
+[business development executive] p31/53 cards=30 target=0 fresh=0 withContact=0
+[business development executive] p32/53 cards=30 target=0 fresh=0 withContact=0
+[business development executive] p33/53 cards=30 target=0 fresh=0 withContact=0
+[lead generation] p1/85 cards=30 target=4 fresh=2 withContact=0
+[lead generation] p2/85 cards=30 target=0 fresh=0 withContact=0
+[lead generation] p3/85 cards=30 target=0 fresh=0 withContact=0
+[lead generation] p4/85 cards=30 target=0 fresh=0 withContact=0
+[call centre sales] p1/61 cards=30 target=13 fresh=0 withContact=0
+[call centre sales] p2/61 cards=30 target=1 fresh=1 withContact=0
+  + Ceredigion County Council [UK] | anna.gawthorpe@ceredigion.gov.uk   | Contact Centre Supervisor
+[call centre sales] p3/61 cards=30 target=4 fresh=4 withContact=2
+[call centre sales] p4/61 cards=30 target=2 fresh=2 withContact=0
+[call centre sales] p5/61 cards=30 target=13 fresh=3 withContact=0
+[call centre sales] p6/61 cards=30 target=30 fresh=0 withContact=0
+[call centre sales] p7/61 cards=30 target=29 fresh=0 withContact=0
+[call centre sales] p8/61 cards=30 target=30 fresh=0 withContact=0
+[call centre sales] p9/61 cards=30 target=30 fresh=0 withContact=0
+[call centre sales] p10/61 cards=30 target=30 fresh=0 withContact=0
+[call centre sales] p11/61 cards=30 target=30 fresh=0 withContact=0
+[call centre sales] p12/61 cards=30 target=30 fresh=0 withContact=0
+[call centre sales] p13/61 cards=30 target=30 fresh=0 withContact=0
+[call centre sales] p14/61 cards=30 target=29 fresh=0 withContact=0
+[call centre sales] p15/61 cards=30 target=30 fresh=0 withContact=0
+[call centre sales] p16/61 cards=30 target=30 fresh=0 withContact=0
+[call centre sales] p17/61 cards=30 target=30 fresh=0 withContact=0
+[call centre sales] p18/61 cards=30 target=30 fresh=0 withContact=0
+[call centre sales] p19/61 cards=30 target=28 fresh=0 withContact=0
+[call centre sales] p20/61 cards=30 target=28 fresh=0 withContact=0
+[call centre sales] p21/61 cards=30 target=27 fresh=0 withContact=0
+[call centre sales] p22/61 cards=30 target=30 fresh=0 withContact=0
+[call centre sales] p23/61 cards=30 target=30 fresh=0 withContact=0
+[call centre sales] p24/61 cards=30 target=30 fresh=0 withContact=0
+[call centre sales] p25/61 cards=30 target=30 fresh=0 withContact=0
+[call centre sales] p26/61 cards=30 target=29 fresh=0 withContact=0
+[call centre sales] p27/61 cards=30 target=9 fresh=0 withContact=0
+[call centre sales] p28/61 cards=30 target=0 fresh=0 withContact=0
+[call centre sales] p29/61 cards=30 target=18 fresh=1 withContact=0
+[call centre sales] p30/61 cards=30 target=8 fresh=0 withContact=0
+[call centre sales] p31/61 cards=30 target=19 fresh=0 withContact=0
+[call centre sales] p32/61 cards=30 target=12 fresh=0 withContact=0
+[call centre sales] p33/61 cards=30 target=20 fresh=0 withContact=0
+[call centre sales] p34/61 cards=30 target=7 fresh=0 withContact=0
+[call centre sales] p35/61 cards=30 target=23 fresh=0 withContact=0
+[call centre sales] p36/61 cards=30 target=22 fresh=0 withContact=0
+[call centre sales] p37/61 cards=30 target=21 fresh=0 withContact=0
+[call centre sales] p38/61 cards=30 target=23 fresh=0 withContact=0
+[call centre sales] p39/61 cards=30 target=6 fresh=0 withContact=0
+[call centre sales] p40/61 cards=30 target=24 fresh=0 withContact=0
+[call centre sales] p41/61 cards=30 target=25 fresh=0 withContact=0
+[call centre sales] p42/61 cards=30 target=6 fresh=0 withContact=0
+[call centre sales] p43/61 cards=30 target=0 fresh=0 withContact=0
+[call centre sales] p44/61 cards=30 target=10 fresh=0 withContact=0
+[call centre sales] p45/61 cards=30 target=18 fresh=0 withContact=0
+[call centre sales] p46/61 cards=30 target=15 fresh=0 withContact=0
+[call centre sales] p47/61 cards=30 target=16 fresh=0 withContact=0
+[call centre sales] p48/61 cards=30 target=26 fresh=0 withContact=0
+[call centre sales] p49/61 cards=30 target=20 fresh=0 withContact=0
+[call centre sales] p50/61 cards=30 target=21 fresh=0 withContact=0
+[call centre sales] p51/61 cards=30 target=2 fresh=1 withContact=0
+[call centre sales] p52/61 cards=30 target=1 fresh=0 withContact=0
+[call centre sales] p53/61 cards=30 target=25 fresh=0 withContact=0
+[call centre sales] p54/61 cards=30 target=20 fresh=0 withContact=0
+[call centre sales] p55/61 cards=30 target=11 fresh=0 withContact=0
+[call centre sales] p56/61 cards=30 target=0 fresh=0 withContact=0
+[call centre sales] p57/61 cards=30 target=16 fresh=0 withContact=0
+[call centre sales] p58/61 cards=30 target=9 fresh=1 withContact=0
+[call centre sales] p59/61 cards=30 target=16 fresh=0 withContact=0
+[call centre sales] p60/61 cards=30 target=28 fresh=0 withContact=0
+[call centre sales] p61/61 cards=17 target=15 fresh=0 withContact=0
+[sales executive] p1/56 cards=30 target=30 fresh=0 withContact=0
+[sales executive] p2/56 cards=30 target=30 fresh=0 withContact=0
+[sales executive] p3/56 cards=30 target=20 fresh=0 withContact=0
+[sales executive] p4/56 cards=30 target=7 fresh=0 withContact=0
+[sales executive] p5/56 cards=30 target=6 fresh=0 withContact=0
+[sales executive] p6/56 cards=30 target=5 fresh=0 withContact=0
+[sales executive] p7/56 cards=30 target=17 fresh=0 withContact=0
+[sales executive] p8/56 cards=30 target=14 fresh=0 withContact=0
+[sales executive] p9/56 cards=30 target=24 fresh=0 withContact=0
+[sales executive] p10/56 cards=30 target=12 fresh=0 withContact=0
+[sales executive] p11/56 cards=30 target=7 fresh=0 withContact=0
+[sales executive] p12/56 cards=30 target=10 fresh=0 withContact=0
+[sales executive] p13/56 cards=30 target=9 fresh=0 withContact=0
+[sales executive] p14/56 cards=30 target=5 fresh=0 withContact=0
+[sales executive] p15/56 cards=30 target=25 fresh=0 withContact=0
+[sales executive] p16/56 cards=30 target=30 fresh=0 withContact=0
+[sales executive] p17/56 cards=30 target=29 fresh=0 withContact=0
+[sales executive] p18/56 cards=30 target=30 fresh=0 withContact=0
+[sales executive] p19/56 cards=30 target=30 fresh=0 withContact=0
+[sales executive] p20/56 cards=30 target=30 fresh=0 withContact=0
+[sales executive] p21/56 cards=30 target=30 fresh=0 withContact=0
+[sales executive] p22/56 cards=30 target=29 fresh=0 withContact=0
+[sales executive] p23/56 cards=30 target=30 fresh=0 withContact=0
+[sales executive] p24/56 cards=30 target=30 fresh=0 withContact=0
+[sales executive] p25/56 cards=30 target=30 fresh=0 withContact=0
+[sales executive] p26/56 cards=30 target=30 fresh=0 withContact=0
+[sales executive] p27/56 cards=30 target=28 fresh=0 withContact=0
+[sales executive] p28/56 cards=30 target=29 fresh=0 withContact=0
+[sales executive] p29/56 cards=30 target=26 fresh=0 withContact=0
+[sales executive] p30/56 cards=30 target=30 fresh=0 withContact=0
+[sales executive] p31/56 cards=30 target=30 fresh=0 withContact=0
+[sales executive] p32/56 cards=30 target=30 fresh=0 withContact=0
+[sales executive] p33/56 cards=30 target=30 fresh=0 withContact=0
+[sales executive] p34/56 cards=30 target=13 fresh=0 withContact=0
+[sales executive] p35/56 cards=30 target=10 fresh=0 withContact=0
+[sales executive] p36/56 cards=30 target=24 fresh=0 withContact=0
+[sales executive] p37/56 cards=30 target=15 fresh=0 withContact=0
+[sales executive] p38/56 cards=30 target=21 fresh=0 withContact=0
+[sales executive] p39/56 cards=30 target=22 fresh=0 withContact=0
+[sales executive] p40/56 cards=30 target=26 fresh=0 withContact=0
+[sales executive] p41/56 cards=30 target=25 fresh=0 withContact=0
+[sales executive] p42/56 cards=30 target=22 fresh=0 withContact=0
+[sales executive] p43/56 cards=30 target=27 fresh=0 withContact=0
+[sales executive] p44/56 cards=30 target=10 fresh=1 withContact=0
+[sales executive] p45/56 cards=30 target=17 fresh=0 withContact=0
+[sales executive] p46/56 cards=30 target=14 fresh=0 withContact=0
+[sales executive] p47/56 cards=30 target=19 fresh=0 withContact=0
+[sales executive] p48/56 cards=30 target=26 fresh=0 withContact=0
+[sales executive] p49/56 cards=30 target=21 fresh=0 withContact=0
+[sales executive] p50/56 cards=30 target=7 fresh=0 withContact=0
+[sales executive] p51/56 cards=30 target=28 fresh=0 withContact=0
+[sales executive] p52/56 cards=30 target=22 fresh=0 withContact=0
+[sales executive] p53/56 cards=30 target=20 fresh=0 withContact=0
+[sales executive] p54/56 cards=30 target=12 fresh=0 withContact=0
+[sales executive] p55/56 cards=30 target=28 fresh=0 withContact=0
+[sales executive] p56/56 cards=29 target=27 fresh=0 withContact=0
+[sales advisor] p1/77 cards=30 target=25 fresh=0 withContact=0
+[sales advisor] p2/77 cards=30 target=18 fresh=0 withContact=0
+[sales advisor] p3/77 cards=30 target=9 fresh=0 withContact=0
+[sales advisor] p4/77 cards=30 target=0 fresh=0 withContact=0
+[sales advisor] p5/77 cards=30 target=0 fresh=0 withContact=0
+[sales advisor] p6/77 cards=30 target=2 fresh=2 withContact=0
+[sales advisor] p7/77 cards=30 target=0 fresh=0 withContact=0
+[sales advisor] p8/77 cards=30 target=0 fresh=0 withContact=0
+[sales advisor] p9/77 cards=30 target=0 fresh=0 withContact=0
+[sales agent] p1/53 cards=30 target=15 fresh=0 withContact=0
+[sales agent] p2/53 cards=30 target=1 fresh=1 withContact=0
+[sales agent] p3/53 cards=30 target=0 fresh=0 withContact=0
+[sales agent] p4/53 cards=30 target=3 fresh=1 withContact=0
+[sales agent] p5/53 cards=30 target=2 fresh=2 withContact=0
+[sales agent] p6/53 cards=30 target=19 fresh=2 withContact=0
+[sales agent] p7/53 cards=30 target=30 fresh=0 withContact=0
+[sales agent] p8/53 cards=30 target=29 fresh=0 withContact=0
+[sales agent] p9/53 cards=30 target=30 fresh=0 withContact=0
+[sales agent] p10/53 cards=30 target=30 fresh=0 withContact=0
+[sales agent] p11/53 cards=30 target=30 fresh=0 withContact=0
+[sales agent] p12/53 cards=30 target=30 fresh=0 withContact=0
+[sales agent] p13/53 cards=30 target=30 fresh=0 withContact=0
+[sales agent] p14/53 cards=30 target=30 fresh=0 withContact=0
+[sales agent] p15/53 cards=30 target=29 fresh=0 withContact=0
+[sales agent] p16/53 cards=30 target=30 fresh=0 withContact=0
+[sales agent] p17/53 cards=30 target=30 fresh=0 withContact=0
+[sales agent] p18/53 cards=30 target=30 fresh=0 withContact=0
+[sales agent] p19/53 cards=30 target=30 fresh=0 withContact=0
+[sales agent] p20/53 cards=30 target=28 fresh=0 withContact=0
+[sales agent] p21/53 cards=30 target=27 fresh=0 withContact=0
+[sales agent] p22/53 cards=30 target=28 fresh=0 withContact=0
+[sales agent] p23/53 cards=30 target=30 fresh=0 withContact=0
+[sales agent] p24/53 cards=30 target=30 fresh=0 withContact=0
+[sales agent] p25/53 cards=30 target=30 fresh=0 withContact=0
+[sales agent] p26/53 cards=30 target=30 fresh=0 withContact=0
+[sales agent] p27/53 cards=30 target=29 fresh=0 withContact=0
+[sales agent] p28/53 cards=30 target=20 fresh=0 withContact=0
+[sales agent] p29/53 cards=30 target=9 fresh=0 withContact=0
+[sales agent] p30/53 cards=30 target=19 fresh=0 withContact=0
+[sales agent] p31/53 cards=30 target=17 fresh=0 withContact=0
+[sales agent] p32/53 cards=30 target=17 fresh=0 withContact=0
+[sales agent] p33/53 cards=30 target=9 fresh=0 withContact=0
+[sales agent] p34/53 cards=30 target=23 fresh=0 withContact=0
+[sales agent] p35/53 cards=30 target=23 fresh=0 withContact=0
+[sales agent] p36/53 cards=30 target=24 fresh=0 withContact=0
+node:fs:2414
+    return binding.writeFileUtf8(
+                   ^
+
+Error: UNKNOWN: unknown error, open 'C:\Users\Admin\claude\vanta-recruitment\scripts\sources\uk-boards\state.json'
+    at Object.writeFileSync (node:fs:2414:20)
+    at Object.save (C:\Users\Admin\claude\vanta-recruitment\scripts\lib\leads.ts:595:10)
+    at phaseA (C:\Users\Admin\claude\vanta-recruitment\scripts\sources\uk-boards\workhub.ts:133:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async <anonymous> (C:\Users\Admin\claude\vanta-recruitment\scripts\sources\uk-boards\workhub.ts:161:22) {
+  errno: -4094,
+  code: 'UNKNOWN',
+  syscall: 'open',
+  path: 'C:\\Users\\Admin\\claude\\vanta-recruitment\\scripts\\sources\\uk-boards\\state.json'
+}
+
+Node.js v24.15.0

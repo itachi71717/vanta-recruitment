@@ -1,0 +1,10 @@
+pending 1014 done 0
+progress 10/1014 {"checked":10,"website":7,"email":2,"extOk":6,"extContact":0,"saved":0}
+progress 20/1014 {"checked":20,"website":11,"email":2,"extOk":9,"extContact":0,"saved":0}
+progress 30/1014 {"checked":30,"website":21,"email":2,"extOk":15,"extContact":0,"saved":0}
+progress 40/1014 {"checked":40,"website":31,"email":2,"extOk":21,"extContact":0,"saved":0}
+progress 50/1014 {"checked":50,"website":41,"email":2,"extOk":31,"extContact":0,"saved":0}
+  + Shoe Zone [UK] | shop@www.shoezone.com   | Sales Assistant
+  + Huws Gray [UK] | grouprecruitment@huwsgray.co.uk   | Sales Person
+final {"checked":53,"website":44,"email":2,"extOk":34,"extContact":2,"saved":2}
+[stats uk-boards] created=2 updated=0 duplicate=0 errors=0 skipped={}

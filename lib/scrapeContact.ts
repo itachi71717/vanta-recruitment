@@ -2,7 +2,7 @@
 // Finds real emails, phones, and decision-maker names from company websites
 
 const EMAIL_RE = /\b[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}\b/g;
-const PHONE_RE = /(?:\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}|\+44[\s\-.]?\d{4}[\s\-.]?\d{6}|\+61[\s\-.]?\d{3}[\s\-.]?\d{3}[\s\-.]?\d{3}/g;
+
 const MAILTO_RE = /mailto:([a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,})/g;
 
 const JUNK_EMAIL_DOMAINS = new Set([
@@ -70,12 +70,6 @@ function extractEmails(html: string): string[] {
     if (isValidEmail(e)) found.add(e);
   }
   return [...found];
-}
-
-function extractPhones(html: string): string[] {
-  const stripped = html.replace(/<[^>]+>/g, " ");
-  const matches = stripped.match(PHONE_RE) || [];
-  return [...new Set(matches.map(p => p.trim()))].filter(p => p.replace(/\D/g, "").length >= 10).slice(0, 5);
 }
 
 // Words that appear in CSS/JS but not real names
@@ -150,26 +144,6 @@ function extractDecisionMakers(html: string): Array<{ name: string; title: strin
   }).slice(0, 10);
 }
 
-// Convert a full name to likely email prefixes
-function nameToEmailPrefixes(fullName: string): string[] {
-  const parts = fullName.toLowerCase().trim().split(/\s+/);
-  if (parts.length < 2) return [];
-  const [first, ...rest] = parts;
-  const last = rest[rest.length - 1];
-  const fi = first[0];
-  const li = last[0];
-  return [
-    `${first}.${last}`,
-    `${first}${last}`,
-    `${fi}${last}`,
-    `${fi}.${last}`,
-    `${first}${li}`,
-    `${first}_${last}`,
-    `${last}.${first}`,
-    first,
-  ];
-}
-
 async function fetchPage(url: string, timeoutMs = 7000): Promise<string> {
   try {
     const res = await fetch(url, {
@@ -217,7 +191,6 @@ export async function scrapeContactFromWebsite(domain: string): Promise<ContactR
   );
 
   const allEmails: string[] = [];
-  const allPhones: string[] = [];
   let allDecisionMakers: Array<{ name: string; title: string }> = [];
   let linkedinUrl: string | null = null;
 
@@ -225,7 +198,6 @@ export async function scrapeContactFromWebsite(domain: string): Promise<ContactR
     if (result.status !== "fulfilled" || !result.value) continue;
     const html = result.value;
     allEmails.push(...extractEmails(html));
-    allPhones.push(...extractPhones(html));
     allDecisionMakers.push(...extractDecisionMakers(html));
 
     // Find LinkedIn company page
@@ -235,28 +207,21 @@ export async function scrapeContactFromWebsite(domain: string): Promise<ContactR
     }
   }
 
-  // Deduplicate emails, sort by quality
+  const site = domain.replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/^www\./, "").toLowerCase();
   const uniqueEmails = [...new Set(allEmails.map(cleanEmail))];
-  const priorityPrefixes = ["hello","hi","info","contact","jobs","careers","hiring","hr","talent","recruit","team","people"];
-  const sortedEmails = uniqueEmails.sort((a, b) => {
-    const pa = a.split("@")[0];
-    const pb = b.split("@")[0];
-    const sa = priorityPrefixes.some(p => pa.startsWith(p)) ? 2 : (DECISION_MAKER_TITLES.some(t => pa.includes(t.split(" ")[0])) ? 1 : 0);
-    const sb = priorityPrefixes.some(p => pb.startsWith(p)) ? 2 : (DECISION_MAKER_TITLES.some(t => pb.includes(t.split(" ")[0])) ? 1 : 0);
-    return sb - sa;
+  // Only a hiring inbox published on the company's own domain counts as a hiring contact;
+  // generic inboxes (info@, hello@, sales@) stay in allEmails for reference but are never promoted.
+  const hiringEmails = uniqueEmails.filter(e => {
+    const [local, d] = e.split("@");
+    const onSite = d === site || d.endsWith(`.${site}`) || site.endsWith(`.${d}`);
+    return onSite && HIRING_LOCAL.test(local);
   });
 
-  // Deduplicate decision makers and add email guesses
   const dmSeen = new Set<string>();
   const decisionMakers = allDecisionMakers
     .filter(dm => { if (dmSeen.has(dm.name.toLowerCase())) return false; dmSeen.add(dm.name.toLowerCase()); return true; })
     .slice(0, 5)
-    .map(dm => ({
-      ...dm,
-      guessedEmails: nameToEmailPrefixes(dm.name).slice(0, 3).map(prefix => `${prefix}@${domain.replace("www.", "")}`),
-    }));
-
-  const uniquePhones = [...new Set(allPhones)];
+    .map(dm => ({ ...dm, guessedEmails: [] as string[] }));
 
   let notes = "";
   if (decisionMakers.length > 0) {
@@ -264,24 +229,16 @@ export async function scrapeContactFromWebsite(domain: string): Promise<ContactR
   }
 
   return {
-    email: sortedEmails[0] || null,
-    phone: uniquePhones[0] || null,
-    allEmails: sortedEmails.slice(0, 8),
+    email: hiringEmails[0] || null,
+    // Digit runs scraped from page text are not reliable phone numbers (they produced junk before).
+    phone: null,
+    allEmails: uniqueEmails.slice(0, 8),
     decisionMakers,
     linkedinUrl,
     notes,
   };
 }
 
-// Guess common email patterns when scraping fails
-export function guessEmails(domain: string): string[] {
-  if (!domain) return [];
-  const d = domain.replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace("www.", "");
-  return [
-    `hello@${d}`, `info@${d}`, `careers@${d}`, `jobs@${d}`,
-    `hiring@${d}`, `hr@${d}`, `talent@${d}`, `contact@${d}`,
-    `recruit@${d}`, `people@${d}`, `team@${d}`,
-  ];
-}
+const HIRING_LOCAL = /(career|(^|[._-])jobs?($|[._-])|^jobs|(^|[._-])hr($|[._-])|recruit|talent|hiring|(^|[._-])people($|[._-])|apply|resumes?|^cvs?$|^join|vacanc|employment)/i;
 
-export { nameToEmailPrefixes, extractDecisionMakers };
+export { extractDecisionMakers };

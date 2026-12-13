@@ -187,19 +187,16 @@ export async function findHiringContactViaGoogle(companyName: string, domain: st
     const firstName = name.split(" ")[0].toLowerCase();
     const lastName = name.split(" ").pop()!.toLowerCase();
 
-    // Only guess emails if we have a real domain
-    const matchedEmail = emails.find(e => e.includes(firstName));
-    const guessedEmail = domain
-      ? (`${firstName}.${lastName}@${domain}`)
-      : null;
+    // Only an address actually seen in the results counts; never construct one from the name.
+    const matchedEmail = emails.find(e => e.includes(firstName) && e.includes(lastName)) || null;
 
     contacts.push({
       name,
       title: context,
-      email: matchedEmail || guessedEmail,
+      email: matchedEmail,
       linkedinUrl: liUrls.shift() || null,
       source: "Google Search",
-      confidence: matchedEmail ? "high" : (guessedEmail ? "low" : "low"),
+      confidence: matchedEmail ? "high" : "low",
     });
   }
 
@@ -215,12 +212,10 @@ export async function findHiringContactViaGoogle(companyName: string, domain: st
     for (let i = 0; i < Math.min(liNames.length, newLiUrls.length); i++) {
       const { name, context } = liNames[i];
       if (!isLikelyRealName(name, companyName)) continue;
-      const firstName = name.split(" ")[0].toLowerCase();
-      const lastName = name.split(" ").pop()!.toLowerCase();
       contacts.push({
         name,
         title: context,
-        email: domain ? `${firstName}.${lastName}@${domain}` : null,
+        email: null,
         linkedinUrl: newLiUrls[i].url,
         source: "LinkedIn (via Google)",
         confidence: "medium",
@@ -229,34 +224,4 @@ export async function findHiringContactViaGoogle(companyName: string, domain: st
   }
 
   return contacts.slice(0, 5);
-}
-
-// Search for the email format used at a company (e.g. firstname.lastname@company.com)
-export async function findEmailFormat(domain: string): Promise<string | null> {
-  const html = await googleSearch(`email format "@${domain}" site:hunter.io OR site:rocketreach.co OR site:clearbit.com`);
-
-  // Try to extract email pattern from results
-  const patterns = [
-    /\{first\}\.\{last\}@/i,
-    /\{first\}\{last\}@/i,
-    /\{f\}\{last\}@/i,
-    /first\.last@/i,
-    /firstlast@/i,
-  ];
-
-  const stripped = html.replace(/<[^>]+>/g, " ");
-  for (const p of patterns) {
-    if (p.test(stripped)) return p.source.replace(/\\{|\\}/g, "").replace(/@$/, "").replace(/\\/g, "");
-  }
-
-  // Try to infer from known emails at that domain
-  const knownEmails = extractEmailsFromText(stripped).filter(e => e.endsWith(`@${domain}`));
-  if (knownEmails.length >= 2) {
-    // Analyze pattern
-    const locals = knownEmails.map(e => e.split("@")[0]);
-    const hasFirstLast = locals.some(l => l.includes("."));
-    return hasFirstLast ? "firstname.lastname" : "firstnamelastname";
-  }
-
-  return null;
 }

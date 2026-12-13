@@ -22,45 +22,26 @@ interface Company {
   source?: string;
   sourceUrl?: string;
   notes?: string;
+  tags?: string[];
   createdAt: string;
+  jobs?: { title: string; sourceUrl: string | null }[];
   _count: { jobs: number; outreaches: number };
 }
 
 const STATUSES = ["new", "contacted", "replied", "meeting", "deal", "no_response"];
-const COUNTRIES = ["US", "UK", "AU", "CA", "International"];
+const COUNTRIES = ["US", "UK", "AU", "CA", "NZ", "IE", "International"];
 
-// Parse decision maker info out of notes field
-function parseContact(notes: string | undefined): { name: string | null; title: string | null; email: string | null; guesses: string[] } {
-  if (!notes) return { name: null, title: null, email: null, guesses: [] };
-
-  // Look for "CONTACT: Name — Title"
+// Named hiring contact ("CONTACT: Name — Title") and the evidence quote showing where the contact was published.
+function parseContact(notes: string | undefined): { name: string | null; title: string | null; evidence: string | null; foundAt: string | null } {
+  if (!notes) return { name: null, title: null, evidence: null, foundAt: null };
   const contactMatch = notes.match(/CONTACT:\s*([^|—\n]+?)(?:\s*—\s*([^|,\n]+))?(?:\s*\||$)/);
-  const name = contactMatch ? contactMatch[1].trim() : null;
-  const title = contactMatch?.[2]?.trim() || null;
-
-  // Look for decision maker patterns
-  const dmMatch = notes.match(/(?:DMs?:|Decision makers?:)\s*([^|]+?)(?:\s*\||$)/i);
-
-  // Look for "try: email1, email2" guesses
-  const tryMatch = notes.match(/try:\s*([^\|]+)/i);
-  const guesses = tryMatch ? tryMatch[1].split(",").map(e => e.trim()).filter(e => e.includes("@")).slice(0, 4) : [];
-
-  // Look for Apollo/Hunter direct email
-  const hunterMatch = notes.match(/Hunter:[^<]*<([^>]+)>/);
-  const apolloMatch = notes.match(/Apollo:[^\n]*/);
-
-  let dmName = null, dmTitle = null;
-  if (dmMatch) {
-    const dmPart = dmMatch[1];
-    const dmPersonMatch = dmPart.match(/([A-Z][a-z]+ [A-Z][a-z]+)\s*\[([^\]]+)\]/);
-    if (dmPersonMatch) { dmName = dmPersonMatch[1]; dmTitle = dmPersonMatch[2]; }
-  }
-
+  const evidences = [...notes.matchAll(/evidence: "([^"]+)"/g)];
+  const foundAts = [...notes.matchAll(/contact found at (\S+)/g)];
   return {
-    name: name || dmName,
-    title: title || dmTitle,
-    email: hunterMatch?.[1] || null,
-    guesses,
+    name: contactMatch ? contactMatch[1].trim() : null,
+    title: contactMatch?.[2]?.trim() || null,
+    evidence: evidences.length ? evidences[evidences.length - 1][1] : null,
+    foundAt: foundAts.length ? foundAts[foundAts.length - 1][1] : null,
   };
 }
 
@@ -178,8 +159,8 @@ export default function CompaniesPage() {
 
   const toggleExpand = (id: string) => setExpanded(e => { const n = new Set(e); n.has(id) ? n.delete(id) : n.add(id); return n; });
 
-  const withContact = companies.filter(c => c.email || c.notes?.includes("CONTACT:")).length;
   const withEmail = companies.filter(c => c.email).length;
+  const withWhatsApp = companies.filter(c => c.whatsapp).length;
   const withPhone = companies.filter(c => c.phone).length;
 
   return (
@@ -190,10 +171,10 @@ export default function CompaniesPage() {
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Companies</h1>
           <div className="flex gap-3 mt-1 text-sm flex-wrap">
-            <span className="text-slate-500">{companies.length} total</span>
-            <span className="text-green-600">{withEmail} with email</span>
-            <span className="text-blue-600">{withPhone} with phone</span>
-            <span className="text-violet-600">{withContact} with contact found</span>
+            <span className="text-slate-500">{companies.length} hiring companies with a real contact</span>
+            <span className="text-green-600">{withEmail} email</span>
+            <span className="text-emerald-600">{withWhatsApp} WhatsApp</span>
+            <span className="text-blue-600">{withPhone} phone</span>
           </div>
         </div>
         <div className="flex gap-2 flex-wrap">
@@ -256,7 +237,9 @@ export default function CompaniesPage() {
           {companies.map((c) => {
             const contact = parseContact(c.notes);
             const isExpanded = expanded.has(c.id);
-            const hasRealContact = !!(c.email || contact.name);
+            const hasRealContact = !!(c.email || c.whatsapp || c.phone);
+            const job = c.jobs?.[0];
+            const jobUrl = job?.sourceUrl || c.sourceUrl;
 
             return (
               <div key={c.id} className={`card border ${hasRealContact ? "border-green-200 bg-green-50/30" : "border-slate-200"} overflow-hidden`}>
@@ -275,9 +258,9 @@ export default function CompaniesPage() {
                             <Globe size={10} /> {c.domain}
                           </a>
                         )}
-                        {c.sourceUrl && (
-                          <a href={c.sourceUrl} target="_blank" rel="noreferrer" className="text-xs text-violet-500 hover:text-violet-700 flex items-center gap-0.5">
-                            <ExternalLink size={10} /> Active job posting
+                        {jobUrl && (
+                          <a href={jobUrl} target="_blank" rel="noreferrer" className="text-xs text-violet-600 hover:text-violet-800 flex items-center gap-0.5">
+                            <ExternalLink size={10} /> {job?.title ? `Hiring: ${job.title.slice(0, 70)}` : "Active job posting"}
                           </a>
                         )}
                         {c.linkedinUrl && (
@@ -300,12 +283,12 @@ export default function CompaniesPage() {
                             {contact.title && <div className="text-xs text-violet-600 font-medium">{contact.title}</div>}
                           </div>
                         </div>
-                      ) : c.email ? (
+                      ) : hasRealContact ? (
                         <div className="flex items-center gap-1.5">
                           <div className="w-7 h-7 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
-                            <Mail size={12} className="text-green-600" />
+                            <CheckCircle size={12} className="text-green-600" />
                           </div>
-                          <span className="text-xs text-slate-500 italic">Contact found</span>
+                          <span className="text-xs text-slate-500 italic">Published hiring contact</span>
                         </div>
                       ) : (
                         <div className="flex items-center gap-1.5">
@@ -316,28 +299,28 @@ export default function CompaniesPage() {
                         </div>
                       )}
 
-                      {/* Email */}
                       <div className="mt-2 space-y-1">
-                        {c.email ? (
+                        {c.email && (
                           <a href={`mailto:${c.email}`} className="flex items-center gap-1.5 text-xs text-slate-700 hover:text-violet-700 group">
                             <Mail size={11} className="text-green-500 flex-shrink-0" />
                             <span className="font-medium">{c.email}</span>
                           </a>
-                        ) : contact.guesses.length > 0 ? (
-                          <div className="text-xs text-slate-400">
-                            <span className="text-amber-600 font-medium">Try: </span>
-                            {contact.guesses.slice(0, 2).join(" · ")}
-                          </div>
-                        ) : null}
-                        {(c.phone || c.whatsapp) && (
-                          <div className="flex items-center gap-3">
-                            <a href={`tel:${c.phone || c.whatsapp}`} className="flex items-center gap-1 text-xs text-slate-600 hover:text-green-600">
-                              <Phone size={10} className="text-green-500" /> {c.phone || c.whatsapp}
-                            </a>
-                            {(c.whatsapp || c.phone) && (
-                              <a href={`https://wa.me/${(c.whatsapp || c.phone || "").replace(/\D/g, "")}`} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-xs text-green-600 hover:text-green-800">
-                                <MessageCircle size={10} /> WhatsApp
-                              </a>
+                        )}
+                        {c.whatsapp && (
+                          <a href={`https://wa.me/${c.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-xs text-emerald-700 hover:text-emerald-900 font-medium">
+                            <MessageCircle size={11} className="text-emerald-500" /> WhatsApp {c.whatsapp}
+                          </a>
+                        )}
+                        {c.phone && (
+                          <a href={`tel:${c.phone}`} className="flex items-center gap-1.5 text-xs text-slate-600 hover:text-green-600">
+                            <Phone size={10} className="text-green-500" /> {c.phone}
+                          </a>
+                        )}
+                        {contact.evidence && (
+                          <div className="text-[11px] text-slate-400 italic leading-snug" title={contact.evidence}>
+                            “{contact.evidence.slice(0, 140)}{contact.evidence.length > 140 ? "…" : ""}”
+                            {contact.foundAt && (
+                              <a href={contact.foundAt} target="_blank" rel="noreferrer" className="not-italic text-violet-500 hover:text-violet-700 ml-1">source</a>
                             )}
                           </div>
                         )}
@@ -354,7 +337,7 @@ export default function CompaniesPage() {
                           {enrichingId === c.id ? <Loader2 size={11} className="animate-spin" /> : <Sparkles size={11} className="text-orange-500" />}
                           Find Contact
                         </button>
-                        <Link href={`/outreach?companyId=${c.id}&company=${encodeURIComponent(c.name)}&email=${encodeURIComponent(c.email || contact.guesses[0] || "")}`} className="btn btn-secondary btn-sm">
+                        <Link href={`/outreach?companyId=${c.id}&company=${encodeURIComponent(c.name)}&email=${encodeURIComponent(c.email || "")}`} className="btn btn-secondary btn-sm">
                           <Mail size={11} /> Email
                         </Link>
                         <button onClick={() => toggleExpand(c.id)} className="btn btn-secondary btn-sm">

@@ -5,7 +5,7 @@ import { ALL_KEYWORDS } from "@/lib/keywords";
 import { prisma } from "@/lib/prisma";
 import { enrichWithApollo, enrichWithClearbit, findPhoneViaGoogleMaps } from "@/lib/enrichment";
 import { findContactViaHunter } from "@/lib/jobBoards";
-import { scrapeContactFromWebsite, guessEmails } from "@/lib/scrapeContact";
+import { scrapeContactFromWebsite } from "@/lib/scrapeContact";
 
 
 async function getKeys() {
@@ -113,7 +113,7 @@ export async function POST() {
     if (keys.apolloApiKey) {
       const a = await enrichWithApollo(domain, keys.apolloApiKey);
       if (a?.email && !company.email) up.email = a.email;
-      if (a?.phone && !company.phone) { up.phone = a.phone; up.whatsapp = a.phone; }
+      if (a?.phone && !company.phone) up.phone = a.phone;
       if (a?.description && !company.notes) up.notes = a.description;
     }
     if (keys.hunterApiKey && !up.email && !company.email) {
@@ -121,32 +121,22 @@ export async function POST() {
       if (h?.email) up.email = h.email;
     }
 
-    // FREE: scrape website
+    // FREE: hiring inbox published on the company website (never guessed)
     if (!up.email && !company.email) {
       const s = await scrapeContactFromWebsite(domain);
       if (s.email) up.email = s.email;
-      if (s.phone && !up.phone && !company.phone) { up.phone = s.phone; up.whatsapp = s.phone; }
-    }
-
-    // FREE: guess email patterns
-    if (!up.email && !company.email) {
-      const guessed = guessEmails(domain);
-      const existing = company.notes || "";
-      if (!existing.includes("try:")) {
-        up.notes = (existing ? existing + " | " : "") + `try: ${guessed.slice(0, 3).join(", ")}`;
-      }
     }
 
     if (keys.googleMapsApiKey && !up.phone && !company.phone) {
       const ph = await findPhoneViaGoogleMaps(company.name, keys.googleMapsApiKey);
-      if (ph) { up.phone = ph; up.whatsapp = ph; }
+      if (ph) up.phone = ph;
     }
 
     if (keys.clearbitApiKey && domain) {
       const cb = await enrichWithClearbit(domain, keys.clearbitApiKey);
       if (cb?.description && !up.notes && !company.notes) up.notes = cb.description;
       if (cb?.linkedinUrl) up.linkedinUrl = cb.linkedinUrl;
-      if (cb?.phone && !up.phone) { up.phone = cb.phone; up.whatsapp = cb.phone; }
+      if (cb?.phone && !up.phone) up.phone = cb.phone;
     }
 
     if (Object.keys(up).length > 0) {

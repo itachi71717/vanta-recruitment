@@ -1,0 +1,179 @@
+# url | company | title | country | source
+https://www.preveil.com/career-sales-development-representative | PreVeil | Sales Development Representative | US | company-site
+https://wellfound.com/jobs/5181915-appointment-setter | RepSix | Appointment Setter | US | wellfound
+https://wellfound.com/jobs/906075-cold-outreach-strategist | Hello Outbound | | | wellfound
+https://wellfound.com/jobs/3064584-cold-caller-and-appointment-setter | Atlas Analytics | | | wellfound
+https://careers-page.com/hypr-service/job/RY9WWVX6 | | | | careers-page
+https://careers-page.com/global-selecta/job/L9RX6856 | | | | careers-page
+https://www.careers-page.com/direct-traffic-solutions/job/RYVY765X | Direct Traffic Solutions | | US | careers-page
+https://jobs.lever.co/distro/202a2e5c-ab24-4162-8f80-24408698b7d7 | | | | lever
+https://remotive.com/remote/jobs/sales/freight-sales-4716740 | FreightTAS LLC | | | remotive
+https://remotive.com/remote/jobs/sales/full-cycle-freight-agent-4646428 | | | | remotive
+https://remotive.com/remote/jobs/sales/freight-agent-5265106 | | | | remotive
+https://remotive.com/remote/jobs/sales/independent-freight-agent-6534758 | | | | remotive
+https://recruiting.paylocity.com/recruiting/jobs/details/4333843 | | | | paylocity
+https://recruiting.paylocity.com/Recruiting/Jobs/Details/4198598 | | | | paylocity
+https://recruiting.paylocity.com/Recruiting/Jobs/Details/3843427 | | | | paylocity
+https://jobs.smartrecruiters.com/CircleLogistics1/3743990013662835 | Circle Logistics | | US | smartrecruiters
+https://job-boards.greenhouse.io/loganpremiumlogistics/jobs/4254057009 | Logan Premium Logistics | | US | greenhouse
+https://job-boards.greenhouse.io/geniezipusa/jobs/4683810006 | | | US | greenhouse
+https://job-boards.greenhouse.io/geniezipusa/jobs/4572768006 | | | US | greenhouse
+https://employmenthero.com/jobs/position/get-connects-pty-ltd-were-hiring-experienced-telemarketers-appointment-setters-remote-pmq0z/ | | | AU | employmenthero
+https://employmenthero.com/jobs/position/business-telecom-australia-pty-ltd-nexgen-elite-sales-hunter-wanted-lucrative-earnings-b27fe/ | | | AU | employmenthero
+https://apply.workable.com/lovey/jobs/view/D7433178C9.md | | | UK | workable
+https://jobs.workable.com/jobs/06e2fd94-ca97-4af2-8c6f-c0a5d49eb023.md | | | | workable
+https://jobs.workable.com/jobs/6c762230-5baa-4945-8fe0-51e8c008f4a7.md | | | | workable
+https://jobs.workable.com/jobs/3dc168e7-a193-4be5-8c03-8688cc53b09c.md | | | | workable
+https://jobs.workable.com/jobs/48c1cde2-8222-44a2-aa15-fa4fd7b980a2.md | | | | workable
+https://jobs.workable.com/jobs/826bff0f-f26a-41ef-bccd-e95605d818f5.md | | | | workable
+https://jobs.workable.com/jobs/7886faa6-4ac0-41e4-af7f-05ea76c48457.md | | | | workable
+https://jobs.workable.com/jobs/f09ef444-5426-4561-8268-ba6b88521048.md | | | | workable
+https://jobs.workable.com/jobs/923930ab-9738-4c60-a52c-6592b0e8315b.md | | | | workable
+https://jobs.workable.com/jobs/9baa1a6a-8820-4efd-bb27-c5135413fcca.md | | | | workable
+https://jobs.workable.com/jobs/47be4e89-2b90-47e4-92e8-b4f38271b19b.md | | | | workable
+https://jobs.workable.com/jobs/3372c834-c0b2-41ac-a458-774c4d2994e1.md | | | | workable
+https://jobs.workable.com/jobs/a624c3c1-01f0-46ba-92c2-c159e53d196a.md | | | | workable
+https://jobs.workable.com/jobs/55e29301-b860-4cd4-bbb6-8a2f08407a74.md | | | | workable
+https://jobs.workable.com/jobs/26f1080e-a50c-465c-82ba-7f00a9ea3134.md | | | | workable
+https://jobs.workable.com/jobs/3fc5fa88-a9bc-4d46-8cc9-e2f7f817eceb.md | | | | workable
+https://jobs.workable.com/jobs/2fd8861d-432f-4155-b646-1f255d4fe83f.md | | | | workable
+https://jobs.workable.com/jobs/3d8f4d92-67c2-4c53-8cb8-4b8dda2a62bf.md | | | | workable
+https://jobs.workable.com/jobs/fe68d159-083c-4131-8a23-e116e4ec5420.md | | | | workable
+https://jobs.workable.com/jobs/81beaf2d-4c53-4fb4-a827-73e6b74026a5.md | | | | workable
+https://jobs.workable.com/jobs/125e4407-0505-4f90-9fa5-d309e42ab830.md | | | | workable
+https://www.ycombinator.com/companies/strac/jobs/y0Mopqu-sales-development-representative-sdr | Strac | | US | yc
+https://careers.sunrun.com/job/new-jersey/solar-appointment-setter/21632/78533145680 | Sunrun | | US | company-site
+https://aidigital.recruitee.com/o/business-development-representative-4 | | | | recruitee
+https://careers.redpoint.com/companies/bravado/jobs/51674008-sales-development-representative | Bravado | | US | getro
+https://job-boards.greenhouse.io/howardair/jobs/5162870008 | Howard Air | | US | greenhouse
+https://job-boards.greenhouse.io/howardair/jobs/4998056008 | Howard Air | | US | greenhouse
+https://job-boards.greenhouse.io/sconley/jobs/5282211008 | S. Conley Sales | | US | greenhouse
+https://recruiting.paylocity.com/Recruiting/Jobs/Details/4188224 | | | US | paylocity
+https://recruiting.paylocity.com/recruiting/jobs/details/3999451 | | | US | paylocity
+https://www.monster.com/job-openings/solar-appointment-setter-hudson-ma--8579568f-748c-46cb-8cae-aa5ee78abe6a | Team Sunshine Construction | | US | monster
+https://jobs.lever.co/belkins/986ff86f-17db-446d-8a09-5c08eb373573 | | | | lever
+https://jobs.lever.co/belkins/6564ad4e-8bfc-4d0e-8acc-e6a08f41b000 | | | | lever
+https://jobs.lever.co/toptal/2ab34b04-2401-4f7b-9a6e-8de62141fc5c | | | US | lever
+https://jobs.lever.co/influ2/c1715222-4802-4b3c-add2-c4a039d4573f | | | US | lever
+https://jobs.lever.co/cyara/569d9130-acb7-4ddc-afd9-b0ccc64f6620 | | | | lever
+https://jobs.lever.co/Instrumentl/054d1554-60cd-40bf-93f6-e36324e31bc7 | | | US | lever
+https://jobs.lever.co/rhinobackroofing/081513c9-27da-488f-9ebc-bfa82d9a281d | Rhino-Back Roofing | | US | lever
+https://jobs.lever.co/angellist/eaff4af6-8947-40da-89a3-9b41271c032b | AngelList | | US | lever
+https://apply.workable.com/division50/jobs/view/6E3F1F46D7.md | | | | workable
+https://jobs.workable.com/jobs/39a08133-b27c-4e8a-b7fd-4bfa7f12590b.md | | | | workable
+https://jobs.workable.com/jobs/3594177d-00cf-4062-a05b-e2b5780cad9f.md | | | | workable
+https://jobs.workable.com/jobs/7458b7d3-6557-4b43-ad1f-a5e3a2c808ad.md | | | | workable
+https://jobs.workable.com/jobs/4be0014e-362a-4fd3-9043-e41050ee888a.md | | | | workable
+https://jobs.workable.com/jobs/2e41f352-63a2-4e41-970c-145a98443fcd.md | | | | workable
+https://jobs.workable.com/jobs/12bc907c-a043-46ce-9874-73450d044328.md | | | | workable
+https://apply.workable.com/6figurecreative/jobs/view/F508C7A41D.md | 6 Figure Creative | | US | workable
+https://apply.workable.com/redefining-strength/jobs/view/3A85851E2E.md | Redefining Strength | | US | workable
+https://jobs.workable.com/jobs/3e8305e1-d22d-4335-b4dd-6c3bd1b71f87.md | | | | workable
+https://wellfound.com/jobs/2362416-sales-development-representative-cold-caller | | | | wellfound
+https://wellfound.com/jobs/3127096-founding-sdr-full-time-or-part-time | | | | wellfound
+https://wellfound.com/jobs/4704039-head-of-sdr | | | | wellfound
+https://careers-page.com/truegrowth/job/93X4V97Y | TrueGrowth | | | careers-page
+https://weworkremotely.com/remote-jobs/6-figure-creative-remote-high-ticket-closer | 6 Figure Creative | Remote High-Ticket Closer | US | wwr
+https://public.3.basecamp.com/p/z9DEDiCZxnR1eLh74rx6GUgH | Kramer Media | High Ticket Closer | US | basecamp
+https://aliabdaal.com/?p=73955 | Lifestyle Business Academy | Sales Closer | UK | company-site
+https://com.miami.edu/job_posting/carrier-sales-representative-western-alliance-logistics-miami-fl/ | Western Alliance Logistics | Carrier Sales Representative | US | univ-board
+https://www.veritread.com/careers/carrier-sales-representative/ | VeriTread | Carrier Sales Representative | US | company-site
+https://job-boards.greenhouse.io/yqn/jobs/4510673009 | YQN Logistics | | US | greenhouse
+https://recruiting.paylocity.com/Recruiting/Jobs/Details/2569492 | | | US | paylocity
+https://recruiting.paylocity.com/Recruiting/Jobs/Details/2407177 | | | US | paylocity
+https://recruiting.paylocity.com/recruiting/jobs/details/4207519 | | | US | paylocity
+https://4dayweek.io/job/sales-development-representative-at-wing-assistant-13d112a3 | Wing Assistant | | US | 4dayweek
+https://jobs.techstars.com/companies/intelligems/jobs/72878370-founding-sales-development-representative | Intelligems | | US | getro
+https://jobs.madrona.com/companies/wisdomai-2/jobs/88336329-sales-development-rep | WisdomAI | | US | getro
+https://www.ycombinator.com/companies/entangl/jobs/ffkLbxN-sales-development-rep-sdr | Entangl | | US | yc
+https://www.workatastartup.com/jobs/83502 | Leaping AI | | US | yc
+https://employmenthero.com/uk/jobs/position/lcm-environmental-sales-executive-xfam3/ | LCM Environmental | | UK | employmenthero
+https://job-boards.greenhouse.io/loganpremiumlogistics/jobs/4254057009 | Logan Premium Logistics | | US | greenhouse
+https://job-boards.greenhouse.io/geniezipusa/jobs/4683810006 | | | US | greenhouse
+https://job-boards.greenhouse.io/geniezipusa/jobs/4572768006 | | | US | greenhouse
+https://job-boards.greenhouse.io/howardair/jobs/5162870008 | Howard Air | | US | greenhouse
+https://job-boards.greenhouse.io/howardair/jobs/4998056008 | Howard Air | | US | greenhouse
+https://job-boards.greenhouse.io/sconley/jobs/5282211008 | S. Conley Sales | | US | greenhouse
+https://www.careers-page.com/direct-traffic-solutions/job/RYVY765X | Direct Traffic Solutions | | US | careers-page
+https://jobs.smartrecruiters.com/CircleLogistics1/3743990013662835 | Circle Logistics | | US | smartrecruiters
+https://myexpressfreight.com/pages/careers.html | MyExpressFreight | Freight Broker / Account Executive | US | company-site
+https://www.trangistics.com/careers | Trangistics | Sales Representative | US | company-site
+https://www.americansolarandroofing.com/careers/appointment-setter/ | American Solar & Roofing | Appointment Setter | US | company-site
+https://climatechangejobs.com/jobs/166118995-appointment-setter-roofing-solar | | Appointment Setter | US | climatechangejobs
+https://www.mediabistro.com/jobs/2061174018-appointment-setter | American Solar & Roofing | Appointment Setter | US | mediabistro
+https://www.mediabistro.com/jobs/2851696948-appointment-setter | | Appointment Setter | US | mediabistro
+https://weworkremotely.com/remote-jobs/vechter-home-solutions-appointment-setter | Vechter Home Solutions | Appointment Setter | US | wwr
+https://remotejobs.org/remote-jobs/appointment-setter-vechter-home-solutions | Vechter Home Solutions | Appointment Setter | US | remotejobs-org
+https://apply.workable.com/rapidhsg/jobs/view/D006FA4633.md | | | US | workable
+https://job-boards.greenhouse.io/stronghouse/jobs/4113434009 | Stronghouse | | US | greenhouse
+https://statewideimpactwindows.hireclick.com/jb/appointment-seeting-specialist-no-experience-needed/applyresume/246770 | Statewide Impact Windows | Appointment Setting Specialist | US | hireclick
+https://www.hiremymom.com/job/67-appointment-setter | | Appointment Setter | US | hiremymom
+https://app.careerplug.com/jobs/2722075/apps/new | | | US | careerplug
+https://app.careerplug.com/jobs/1198032 | | | US | careerplug
+https://app.careerplug.com/jobs/2947175/apps/new | | | US | careerplug
+https://app.careerplug.com/jobs/2952248/apps/new | | | US | careerplug
+https://app.careerplug.com/jobs/925083/apps/new | | | US | careerplug
+https://app.careerplug.com/jobs/1619298/apps/new | | | US | careerplug
+https://app.careerplug.com/jobs/2825108/apps/new | | | US | careerplug
+https://app.careerplug.com/jobs/3205441/apps/new | | | US | careerplug
+https://app.careerplug.com/jobs/2742637/apps/new | | | US | careerplug
+https://app.careerplug.com/jobs/710232/apps/new | | | US | careerplug
+https://app.idealtraits.com/career/Corey-Maire-Agency/299778CPG | Corey Maire Agency | Telemarketer | US | idealtraits
+https://app.idealtraits.com/career/Monica-Fernandez-Farmers-Insurance-Agency/355696CPG | Monica Fernandez Farmers Insurance Agency | Telemarketer | US | idealtraits
+https://app.idealtraits.com/career/Ric-Cave-Allstate-Agency/304740CPG | Ric Cave Allstate Agency | Telemarketer | US | idealtraits
+https://app.idealtraits.com/career/Valley-Insurance-Professionals/292716gog | Valley Insurance Professionals | Telemarketer | US | idealtraits
+https://www.azjobconnection.gov/jobs/7152783 | | | US | azjobconnection
+https://www.azjobconnection.gov/jobs/7483423 | | | US | azjobconnection
+https://apply.workable.com/acts360/jobs/view/A043251343.md | | | | workable
+https://jobs.workable.com/jobs/138d7852-c46e-4f46-86a0-343ac21d7e3e.md | | | | workable
+https://jobs.workable.com/jobs/35758827-1229-4bb1-9db8-8ed2c88e3658.md | | | | workable
+https://jobs.workable.com/jobs/8dadbb51-7fc2-4669-8604-5c9ed5975012.md | | | | workable
+https://apply.workable.com/better3/jobs/view/0DE03645C9.md | | | UK | workable
+https://jobs.workable.com/jobs/36c66e10-1ed6-4a95-9419-01f5cd5151c2.md | | | UK | workable
+https://apply.workable.com/ubteam/jobs/view/47D73D4427.md | Universal Business Team | | UK | workable
+https://apply.workable.com/landytech/jobs/view/EBD0E592C1.md | Landytech | | UK | workable
+https://apply.workable.com/medialakeai/jobs/view/1C437FCC61.md | | | UK | workable
+https://job-boards.eu.greenhouse.io/superpayments/jobs/4796917101 | Super Payments | | UK | greenhouse
+https://jobs.lever.co/prismic/67dcdb86-da69-454a-af9c-ae4c8287171a | Prismic | | UK | lever
+https://jobs.lever.co/safe/8660983b-ecc2-44d1-813b-f210bf9a3131 | | | UK | lever
+https://www.studentjob.co.uk/vacancies/6884362-telemarketer-telesales-agent | | | UK | studentjob
+https://www.studentjob.co.uk/vacancies/6030330-telemarketing-executive | | | UK | studentjob
+https://www.studentjob.co.uk/vacancies/3251333-telemarketing-executive-in-london | | | UK | studentjob
+https://www.studentjob.co.uk/vacancies/6039863-sales-development-representative-new-graduates | | | UK | studentjob
+https://targetjobs.co.uk/jobs/graduate-sales-development-representative-217702 | | | UK | targetjobs
+https://www.marketingmonk.so/jobboard/jobs/telemarketer-lead-generation-specialist-at-minor-international-uhe5oe | Minor International | | AU | marketingmonk
+https://employmenthero.com/jobs/organisations/nexgen/ | | | AU | employmenthero
+https://careers.asaging.org/job/telemarketrer/84912033/ | | Telemarketer | US | asaging
+https://www.sweetescape.com/careers/26 | SweetEscape | | | company-site
+https://www.infotrust.com.au/careers/business-development-representative | InfoTrust | Business Development Representative | AU | company-site
+https://www.infotrust.com.au/careers/business-development-representative-2 | InfoTrust | Business Development Representative | AU | company-site
+https://employmenthero.com/jobs/position/business-telecom-australia-pty-ltd-nexgen-business-development-representative-outbound-parramatta-sydney-cbd-bvrzt/ | | | AU | employmenthero
+https://employmenthero.com/jobs/position/zembl-pty-ltd-business-development-representative-4dhkv/ | | | AU | employmenthero
+https://employmenthero.com/jobs/position/business-telecom-australia-pty-ltd-nexgen-business-development-representative-bdr-uncapped-monthly-commission-wvlyd/ | | | AU | employmenthero
+https://employmenthero.com/jobs/position/business-telecom-australia-pty-ltd-nexgen-business-development-representative-bdr-uncapped-monthly-commission-4eyrl/ | | | AU | employmenthero
+https://employmenthero.com/jobs/position/payau-business-development-representative-0duec/ | | | AU | employmenthero
+https://employmenthero.com/jobs/position/zembl-pty-ltd-business-development-representative-d2a6i/ | | | AU | employmenthero
+https://employmenthero.com/jobs/position/zembl-pty-ltd-business-development-representative-zvr95/ | | | AU | employmenthero
+https://employmenthero.com/uk/jobs/position/urban-rest-business-development-representative-o0psz/ | | | AU | employmenthero
+https://employmenthero.com/uk/jobs/position/urban-rest-business-development-representative-35h3g/ | | | AU | employmenthero
+https://south-jersey-heat-and-cool.careerplug.com/jobs/2981636 | South Jersey Heat and Cool | | US | careerplug
+https://recruiting.paylocity.com/Recruiting/Jobs/Details/2791662 | | | US | paylocity
+https://recruiting.paylocity.com/Recruiting/Jobs/Details/2791660 | | | US | paylocity
+https://job-boards.greenhouse.io/betterdebtsolutions/jobs/4764270007 | Better Debt Solutions | | US | greenhouse
+https://job-boards.greenhouse.io/haulistic/jobs/4785160007 | Haulistic | | US | greenhouse
+https://job-boards.greenhouse.io/dra/jobs/5409093008 | | | US | greenhouse
+https://www.hiremymom.com/job/synergy-solution-group-chicago-69-part-time-sales-representative-remote/ | Synergy Solution Group | | US | hiremymom
+https://apply.workable.com/genusagencyai/jobs/view/886B4DB1F6.md | | | | workable
+https://apply.workable.com/genusagencyai/jobs/view/E6B9E01EF2.md | | | | workable
+https://careers.tql.com/us/en/tql-entry-level-positions | Total Quality Logistics | Sales Representative | US | company-site
+https://www.ihire.com/jobs/view/508770272 | | | US | ihire
+https://www.ihire.com/jobs/view/508049722 | | | US | ihire
+https://www.search.co.uk/job/telesales-executive/39045/ | | | UK | search-co-uk
+https://www.studentjob.co.uk/vacancies/6913002-telesales-executive | | | UK | studentjob
+https://plattsagriculture.co.uk/career_post/telesales-executive/ | Platts Agriculture | Telesales Executive | UK | company-site
+https://jobs.accel.com/companies/sunrun/jobs/73676570-solar-appointment-setter | Sunrun | Solar Appointment Setter | US | getro
+https://jobs.accel.com/companies/sunrun/jobs/99830156-solar-appointment-setter | Sunrun | Solar Appointment Setter | US | getro
+https://employmenthero.com/jobs/position/business-telecom-australia-pty-ltd-nexgen-business-development-representative-appointment-setter-high-commissions-xe74y/ | | | AU | employmenthero
+https://employmenthero.com/jobs/position/business-telecom-australia-pty-ltd-nexgen-appointment-setter-business-development-representatives-high-commissions-31fv7/ | | | AU | employmenthero
+https://employmenthero.com/jobs/position/business-telecom-australia-pty-ltd-nexgen-appointment-setter-sales-hunters-high-commissions-ha7zm/ | | | AU | employmenthero
+https://bebee.com/us/jobs/appointment-setter-us-sun-solar-springfield--ss-us-1f8q0cw | US Sun Solar | Appointment Setter | US | bebee

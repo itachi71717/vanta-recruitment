@@ -32,7 +32,10 @@ export async function GET(req: NextRequest) {
         ],
       }),
     },
-    include: { _count: { select: { jobs: true, outreaches: true } } },
+    include: {
+      _count: { select: { jobs: true, outreaches: true } },
+      jobs: { select: { title: true, sourceUrl: true }, orderBy: { createdAt: "desc" }, take: 2 },
+    },
     orderBy: { updatedAt: "desc" },
     take: limit,
   });

@@ -2,7 +2,7 @@ export const dynamic = "force-dynamic";
 // Finds HR/talent/hiring decision makers at companies — no API key needed
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { scrapeContactFromWebsite, guessEmails } from "@/lib/scrapeContact";
+import { scrapeContactFromWebsite } from "@/lib/scrapeContact";
 
 // Process a batch of companies, extract decision makers, store results
 export async function GET(req: NextRequest) {
@@ -32,22 +32,9 @@ export async function GET(req: NextRequest) {
 
       const updates: Record<string, string | null> = {};
 
-      // Email — prefer real scraped email over guesses
+      // Email — only a hiring inbox actually published on the site, never a guess
       if (scraped.email && !company.email) {
         updates.email = scraped.email;
-      } else if (!company.email) {
-        // Store email guess candidates in notes
-        const guessed = guessEmails(domain);
-        const tryLine = `try: ${guessed.slice(0, 4).join(", ")}`;
-        if (!company.notes?.includes("try:")) {
-          updates.notes = company.notes ? `${company.notes} | ${tryLine}` : tryLine;
-        }
-      }
-
-      // Phone
-      if (scraped.phone && !company.phone) {
-        updates.phone = scraped.phone;
-        updates.whatsapp = scraped.phone;
       }
 
       // LinkedIn
@@ -59,10 +46,7 @@ export async function GET(req: NextRequest) {
       if (scraped.decisionMakers.length > 0) {
         const dmNote = scraped.decisionMakers
           .slice(0, 3)
-          .map(dm => {
-            const emails = dm.guessedEmails.slice(0, 2).join(" / ");
-            return `${dm.name} [${dm.title}] → ${emails}`;
-          })
+          .map(dm => `${dm.name} [${dm.title}]`)
           .join(" | ");
 
         const existing = updates.notes || company.notes || "";
@@ -117,24 +101,22 @@ export async function POST(req: NextRequest) {
   if (!company?.domain) return NextResponse.json({ error: "Company not found or no domain" }, { status: 404 });
 
   const scraped = await scrapeContactFromWebsite(company.domain);
-  const guessed = guessEmails(company.domain);
 
   const updates: Record<string, string | null> = {};
   if (scraped.email && !company.email) updates.email = scraped.email;
-  if (scraped.phone && !company.phone) { updates.phone = scraped.phone; updates.whatsapp = scraped.phone; }
   if (scraped.linkedinUrl) updates.linkedinUrl = scraped.linkedinUrl;
 
   const dmNote = scraped.decisionMakers.length > 0
-    ? scraped.decisionMakers.map(dm => `${dm.name} [${dm.title}] → ${dm.guessedEmails[0]}`).join(" | ")
+    ? scraped.decisionMakers.map(dm => `${dm.name} [${dm.title}]`).join(" | ")
     : "";
 
-  const emailNote = scraped.allEmails.length > 0 ? `emails: ${scraped.allEmails.join(", ")}` : "";
-  const guessNote = `try: ${guessed.slice(0, 5).join(", ")}`;
-  updates.notes = [dmNote, emailNote, guessNote].filter(Boolean).join(" | ").slice(0, 1000);
+  const emailNote = scraped.allEmails.length > 0 ? `emails seen on site: ${scraped.allEmails.join(", ")}` : "";
+  const newNote = [dmNote, emailNote].filter(Boolean).join(" | ");
+  if (newNote) updates.notes = [company.notes, newNote].filter(Boolean).join(" | ").slice(0, 2000);
 
   if (Object.keys(updates).length > 0) {
     await prisma.company.update({ where: { id: companyId }, data: updates });
   }
 
-  return NextResponse.json({ scraped, guessed, updates });
+  return NextResponse.json({ scraped, updates });
 }

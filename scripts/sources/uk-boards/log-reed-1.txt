@@ -1,0 +1,16 @@
+[telesales] skip=0 total=479 results=100 candidates=39 counts={"results":100,"candidates":39,"external":33,"extContact":0,"saved":0}
+[telesales] skip=100 total=479 results=100 candidates=13 counts={"results":200,"candidates":52,"external":42,"extContact":0,"saved":0}
+[telesales] skip=200 total=479 results=100 candidates=26 counts={"results":300,"candidates":78,"external":59,"extContact":0,"saved":0}
+[telesales] skip=300 total=479 results=100 candidates=17 counts={"results":400,"candidates":95,"external":67,"extContact":0,"saved":0}
+[telesales] skip=400 total=479 results=79 candidates=13 counts={"results":479,"candidates":108,"external":69,"extContact":0,"saved":0}
+[telemarketing] skip=0 total=36 results=36 candidates=0 counts={"results":498,"candidates":108,"external":69,"extContact":0,"saved":0}
+[cold calling] skip=0 total=348 results=100 candidates=35 counts={"results":582,"candidates":143,"external":100,"extContact":0,"saved":0}
+[cold calling] skip=100 total=348 results=100 candidates=5 counts={"results":661,"candidates":148,"external":104,"extContact":0,"saved":0}
+[cold calling] skip=200 total=348 results=100 candidates=14 counts={"results":738,"candidates":162,"external":116,"extContact":0,"saved":0}
+[cold calling] skip=300 total=348 results=48 candidates=5 counts={"results":778,"candidates":167,"external":119,"extContact":0,"saved":0}
+[appointment setter] skip=0 total=13 results=13 candidates=1 counts={"results":779,"candidates":168,"external":120,"extContact":0,"saved":0}
+[appointment maker] skip=0 total=117 results=100 candidates=4 counts={"results":857,"candidates":172,"external":123,"extContact":0,"saved":0}
+[appointment maker] skip=100 total=117 results=17 candidates=0 counts={"results":874,"candidates":172,"external":123,"extContact":0,"saved":0}
+[inside sales] skip=0 total=161 results=100 candidates=12 counts={"results":944,"candidates":184,"external":125,"extContact":0,"saved":0}
+[inside sales] skip=100 total=161 results=61 candidates=0 counts={"results":1002,"candidates":184,"external":125,"extContact":0,"saved":0}
+[stats uk-boards] created=0 updated=0 duplicate=0 errors=0 skipped={}
